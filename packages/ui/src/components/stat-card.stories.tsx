@@ -32,6 +32,29 @@ export const Basic = meta.story({
 })
 
 /**
+ * A figure without a change, what it covers under it: the dashboard's
+ * overview (Talyra's home screen).
+ */
+export const WithHint = meta.story({
+  render: () => (
+    <div className="grid max-w-3xl gap-4 sm:grid-cols-3">
+      <StatCard
+        label="Événements à venir"
+        value="12"
+        hint="Sur les 30 prochains jours"
+        icon={<CalendarCheckIcon />}
+      />
+      <StatCard
+        label="Argent reçu"
+        value="24 580 €"
+        hint="Depuis le début de l’année"
+        icon={<CurrencyEurIcon />}
+      />
+    </div>
+  ),
+})
+
+/**
  * Three figures of a month, each against the month before. Fewer
  * cancellations is good news: it shows in green.
  */

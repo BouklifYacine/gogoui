@@ -53,3 +53,28 @@ export const Refused = meta.story({
     )
   },
 })
+
+/**
+ * Under a centred heading (a sign-in's two-factor code): the label and the
+ * six boxes centred with it.
+ */
+export const Centred = meta.story({
+  render: function Render() {
+    const [value, setValue] = useState('')
+    return (
+      <div className="flex w-96 flex-col gap-4 text-center">
+        <h2 className="text-xl font-medium">Votre code de vérification</h2>
+        <p className="text-fg-muted">
+          Ouvrez votre application d’authentification et saisissez le code à 6
+          chiffres.
+        </p>
+        <CodeField
+          label="Code de l’application"
+          align="center"
+          value={value}
+          onValueChange={setValue}
+        />
+      </div>
+    )
+  },
+})

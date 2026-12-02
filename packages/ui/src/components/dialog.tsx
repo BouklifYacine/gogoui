@@ -5,6 +5,8 @@ import { useGoGoUIMessages } from '../i18n/messages-context.ts'
 import type { GoGoUIMessages } from '../i18n/messages.ts'
 import {
   dialogOverlayMotion,
+  dialogPhoneFooter,
+  dialogPhoneSheet,
   dialogPopupMotion,
 } from '../internal/dialog-motion.ts'
 import { GoGoIcon } from '../internal/gogo-icon.tsx'
@@ -18,7 +20,9 @@ import { Button } from './button.tsx'
  * attention. **Prefer** `Sheet` for a long form or details, `ConfirmDialog`
  * for « Supprimer ? », the page itself for anything long.
  *
- * **Where**: opened by a button; centred.
+ * **Where**: opened by a button; centred. On a phone (under 48rem) it
+ * rises from the bottom, the whole width, its footer's buttons the whole
+ * width too, and slides back down as it closes.
  *
  * **States**: closed, open; Escape and the × close it. It rises 8px and
  * grows from .96 on a spring (Arc UI), its veil fading in; it leaves
@@ -121,6 +125,7 @@ function DialogContent({
           'data-[size=sm]:sm:max-w-sm data-[size=lg]:sm:max-w-2xl data-[size=xl]:sm:max-w-4xl data-[size=full]:max-h-[calc(100dvh-2rem)] data-[size=full]:overflow-y-auto data-[size=full]:sm:h-[calc(100dvh-2rem)] data-[size=full]:sm:max-w-[calc(100%-2rem)]',
           'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl bg-floating p-6 text-sm text-fg shadow-lg outline-none sm:max-w-[440px]',
           dialogPopupMotion,
+          dialogPhoneSheet,
           className,
         )}
         {...props}
@@ -188,6 +193,7 @@ function DialogFooter({
       data-slot="dialog-footer"
       className={cn(
         '-mx-6 -mb-6 flex flex-col-reverse gap-3 rounded-b-3xl border-t border-line px-6 py-4 sm:flex-row sm:justify-end',
+        dialogPhoneFooter,
         className,
       )}
       {...props}

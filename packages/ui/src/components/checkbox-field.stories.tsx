@@ -42,3 +42,21 @@ export const Consent = meta.story({
     )
   },
 })
+
+/**
+ * A label on two lines: the box stays on its first line.
+ */
+export const LongLabel = meta.story({
+  render: function Render() {
+    const [value, setValue] = useState(false)
+    return (
+      <div className="w-72">
+        <CheckboxField
+          label="Ne plus demander de code sur cet appareil pendant 30 jours"
+          value={value}
+          onValueChange={setValue}
+        />
+      </div>
+    )
+  },
+})

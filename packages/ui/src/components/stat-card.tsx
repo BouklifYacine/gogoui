@@ -26,6 +26,8 @@ type StatCardProps = {
   changeLabel?: string
   /** A fall is the good news (cancellations, a delay): green when down. */
   lowerIsBetter?: boolean
+  /** What the figure covers, under it: « Sur les 30 prochains jours ». */
+  hint?: ReactNode
   icon?: ReactNode
   /** The icon's tile tint; a plain grey icon without it. */
   color?: Color
@@ -43,7 +45,8 @@ type StatCardProps = {
  *
  * **Key props**: `label`, `value` (already formatted), `change` (a
  * number, in %), `changeLabel` (« vs mois dernier »), `lowerIsBetter`
- * (green when it drops), `icon`, `color`, `labels` to change its words.
+ * (green when it drops), `hint` (what the figure covers, under it),
+ * `icon`, `color`, `labels` to change its words.
  *
  * **Accessibility**: the change is told in words and sign, not colour.
  *
@@ -55,6 +58,7 @@ function StatCard({
   change,
   changeLabel,
   lowerIsBetter = false,
+  hint,
   icon,
   color,
   className,
@@ -130,6 +134,7 @@ function StatCard({
           {changeLabel && <span className="text-fg-subtle">{changeLabel}</span>}
         </p>
       )}
+      {hint && <p className="text-sm text-fg-muted">{hint}</p>}
     </div>
   )
 }

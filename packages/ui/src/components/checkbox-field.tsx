@@ -47,19 +47,22 @@ function CheckboxField({
   return (
     <Field data-invalid={error ? true : undefined}>
       <div className="flex min-h-11 items-start gap-3">
-        <Checkbox
-          id={ids.id}
-          name={name}
-          checked={value}
-          onCheckedChange={(checked) => setValue(checked)}
-          onBlur={onBlur}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy(
-            description && ids.descriptionId,
-            error && ids.errorId,
-          )}
-          className="mt-0.5"
-        />
+        {/* One line of the label tall, the box centred in it: on the
+            label's first line, however many lines the label takes. */}
+        <span className="flex h-[1lh] shrink-0 items-center text-base">
+          <Checkbox
+            id={ids.id}
+            name={name}
+            checked={value}
+            onCheckedChange={(checked) => setValue(checked)}
+            onBlur={onBlur}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy(
+              description && ids.descriptionId,
+              error && ids.errorId,
+            )}
+          />
+        </span>
         <div className="flex flex-col gap-0.5">
           <FieldLabel htmlFor={ids.id} className="block text-base font-normal">
             {label}

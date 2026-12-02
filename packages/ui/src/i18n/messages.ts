@@ -722,6 +722,86 @@ export type GoGoUIMessages = {
   slopeItem: string
   slopeChange: string
   slopeRank: string
+  /** SortChip: the way, apart from the column, in the column's words. */
+  sortWay: string
+  sortColumn: string
+  sortAscending: string
+  sortDescending: string
+  sortOldest: string
+  sortNewest: string
+  sortSmallest: string
+  sortLargest: string
+  /** StateIcon: a line's state, said to a screen reader. */
+  stateDone: string
+  stateLate: string
+  stateTodo: string
+  stateWaiting: string
+  stateUpcoming: string
+  /** NextStepCard: the small line over its title, by state. */
+  nextStepNow: string
+  nextStepWaiting: string
+  nextStepDone: string
+  /** JumpNav: the name of its links. */
+  jumpTo: string
+  /** PeriodNav: its arrows and its way back to today. */
+  periodPrevious: string
+  periodNext: string
+  periodToday: string
+  /** WeekStrip: its name, and a day that holds something. */
+  weekStrip: string
+  weekDayWithItems: (day: string) => string
+  /** CookieBanner: its two answers. */
+  cookieAccept: string
+  cookieRefuse: string
+  /** UnsavedChangesDialog: the question before leaving a form. */
+  unsavedTitle: string
+  unsavedDescription: string
+  unsavedStay: string
+  unsavedLeave: string
+  /** PhotoGallery: a photo's place, the way to every photo. */
+  photoOf: (index: number, total: number) => string
+  photosShowAll: (count: number) => string
+  photosTitle: string
+  /** SortablePhotoGrid: the drag told to a screen reader, its add tile. */
+  photoAdd: string
+  photoPicked: (position: number) => string
+  photoMoved: (position: number) => string
+  photoDropped: (position: number) => string
+  photoCancelled: string
+  photoMoveHint: string
+  /** PhotoGallery: a photo's button, opening it large. */
+  photoOpen: (index: number, total: number) => string
+  /** SortablePhotoGrid: what a photo is, and its menu. */
+  photoDraggable: string
+  photoMoveFirst: string
+  photoMoveBefore: string
+  photoMoveAfter: string
+  photoRemove: string
+  /** DevicePreview: its sizes. */
+  previewSize: string
+  previewComputer: string
+  previewTablet: string
+  previewPhone: string
+  /** SignatureView: what the picture is. */
+  signatureOf: (name: string) => string
+  /** SignatureView: after a typed name, how it was signed. */
+  signatureTyped: string
+  /** TemplateTextarea: the group of buttons that insert a variable. */
+  templateInsert: string
+  /** CountdownRing: the days left, said as days. */
+  daysLeft: (days: number, total: number) => string
+  /** ResourceTimeline: its first row and its cells. */
+  timelineAvailability: string
+  timelineResources: string
+  timelineAllFree: string
+  timelineAllTaken: string
+  timelineTaken: (taken: number, total: number) => string
+  timelineFreeDay: (resource: string, day: string) => string
+  timelineOption: string
+  /** ResourceTimeline: a cell that cannot be held, though nothing holds it. */
+  timelineBlocked: string
+  /** ResourceTimeline: the other items on the same day as the one shown. */
+  timelineOthers: (count: number) => string
 }
 
 export type GoGoUILocale = 'fr' | 'en'

@@ -2,6 +2,8 @@ import * as React from 'react'
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import {
   dialogOverlayMotion,
+  dialogPhoneFooter,
+  dialogPhoneSheet,
   dialogPopupMotion,
 } from '../internal/dialog-motion.ts'
 import { cn } from '../lib/cn.ts'
@@ -16,7 +18,7 @@ import { Button } from './button.tsx'
  * usual « Supprimer ? ». **Not for** a form (`Dialog`).
  *
  * **Where**: opened from the button that triggers the action; centred over
- * the page.
+ * the page. On a phone it rises from the bottom, as Dialog.
  *
  * **States**: closed, open; a click outside does not close it, Escape does.
  * It comes and goes like `Dialog` (a spring rise, a quicker exit).
@@ -86,6 +88,7 @@ function AlertDialogContent({
           'group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl bg-floating p-6 text-fg shadow-lg outline-none data-[size=default]:max-w-[23rem] data-[size=sm]:max-w-[23rem] data-[size=default]:sm:max-w-[440px]',
           // Arc UI's spring entrance, the same as Dialog's.
           dialogPopupMotion,
+          dialogPhoneSheet,
           className,
         )}
         {...props}
@@ -120,6 +123,7 @@ function AlertDialogFooter({
       className={cn(
         // Its buttons 46px tall, with larger words (18.4px).
         '-mx-6 -mb-6 flex flex-col-reverse gap-3 rounded-b-3xl border-t border-line px-6 py-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end',
+        dialogPhoneFooter,
         className,
       )}
       {...props}

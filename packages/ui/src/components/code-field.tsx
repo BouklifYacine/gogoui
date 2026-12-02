@@ -22,6 +22,11 @@ type CodeFieldProps = FieldValueProps<string> & {
   status?: 'error' | 'success'
   /** Raise it at each refused try: the boxes shake again. */
   attempt?: number
+  /**
+   * « center » under a centred heading (a sign-in's code): the label and
+   * the boxes centred. « start » by default.
+   */
+  align?: 'start' | 'center'
 }
 
 /**
@@ -35,7 +40,8 @@ type CodeFieldProps = FieldValueProps<string> & {
  * **Key props**: `label`, `length` (6 by default), `value` +
  * `onValueChange` (controlled; submit when full) or `defaultValue`
  * (uncontrolled), `status` (error, success), `attempt`
- * (bump it after a wrong code to replay the shake).
+ * (bump it after a wrong code to replay the shake), `align` (« center »
+ * under a centred heading).
  *
  * **Accessibility**: one field for the screen reader; paste and the phone's
  * « code from SMS » fill every box.
@@ -55,6 +61,7 @@ function CodeField({
   length = 6,
   status,
   attempt = 0,
+  align = 'start',
 }: CodeFieldProps) {
   const [focused, setFocused] = useState(false)
   const [rawValue, setValue] = useControllableState({
@@ -76,7 +83,7 @@ function CodeField({
   }
   const move = invalid ? shaking : success ? 'pop' : 'rest'
 
-  return (
+  const field = (
     <FieldShell
       id={id}
       name={name}
@@ -86,7 +93,13 @@ function CodeField({
     >
       {(control) => (
         <MotionScope>
-          <div className="relative w-fit">
+          <div
+            className={cn(
+              'relative w-fit',
+              // The field stretches its children: put back to its width.
+              align === 'center' && 'mx-auto w-fit!',
+            )}
+          >
             <m.div
               aria-hidden="true"
               className="flex"
@@ -163,6 +176,16 @@ function CodeField({
         </MotionScope>
       )}
     </FieldShell>
+  )
+  return align === 'center' ? (
+    <div
+      data-align="center"
+      className="text-center [&_[data-slot=field]]:items-center [&_[data-slot=field-label]]:justify-center"
+    >
+      {field}
+    </div>
+  ) : (
+    field
   )
 }
 
