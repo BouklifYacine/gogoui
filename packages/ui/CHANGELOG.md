@@ -1,5 +1,17 @@
 # @gogoui/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 197f2f2: New TemplateTextarea (a text whose {variables} are coloured as typed, with buttons to insert them), CountdownRing, UnsavedChangesDialog, SignatureView, DeviceToggle and DevicePreview (a page drawn at a computer's, tablet's or phone's width).
+- 50bd7a5: New PeriodNav (a period between two arrows and « Aujourd'hui »), WeekStrip (a week's days to pick one on a phone) and JumpNav (links to each part of a long page). PeriodNav and WeekStrip take router links.
+- b4b4657: New PhoneNumber: an international number written the country's way, its flag before it and a `tel:` link.
+- 519a3f9: StatCard takes a `hint` under its figure. DetailsList rows take an icon in front of the term, the term then read by screen readers only. CheckboxField keeps its box on the first line of a long label. CodeField takes `align="center"`. On a phone, Dialog and AlertDialog open as a sheet from the bottom with full-width footer buttons. The data table's sort chip asks the way (« Plus récent », « Plus grand », « Croissant ») apart from the column. ListTabs takes `phoneChip`: from three tabs, one chip opening them in a drawer on a phone.
+- 04f3817: New PhotoGallery (a mosaic at a desk, a carousel on a phone), PhotoLightbox and SortablePhotoGrid (photos put in order by dragging, with the keyboard too). SortablePhotoGrid needs the optional `@dnd-kit/core`, `@dnd-kit/sortable` and `@dnd-kit/utilities`.
+- 97e9ea2: New ResourceTimeline: one line per resource and one column per day, each booking a bar across its days, how many are taken above them, a free day a button to hold it.
+- 5c50d17: New StateIcon, StateLines and StateLine (a schedule or a to-do list, each line its state, title, amount and buttons), FactsStrip and FactCell, NextStepCard, FoldingSection (open at a desk, folded on a phone), QuickActions, PageBanner and CookieBanner.
+
 ## 0.4.2
 
 ### Patch Changes
