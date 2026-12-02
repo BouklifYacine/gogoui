@@ -30,7 +30,8 @@ them:
 | `react-dropzone`                                                                      | FileDrop, PhotoDropZone                               |
 | `react-joyride`                                                                       | GuidedTour                                            |
 | `recharts`, `cmdk`                                                                    | Chart, Command                                        |
-| `embla-carousel-react`                                                                | Carousel                                              |
+| `embla-carousel-react`                                                                | Carousel, PhotoGallery                                |
+| `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`                            | SortablePhotoGrid                                     |
 | `react-resizable-panels`                                                              | Resizable                                             |
 | `@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-placeholder` | RichTextEditor                                        |
 
