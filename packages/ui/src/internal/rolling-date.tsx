@@ -43,6 +43,14 @@ const capitalize = (text: string) =>
   text.charAt(0).toLocaleUpperCase() + text.slice(1)
 
 /**
+ * A space between two parts of the date, as the browser will draw it: a
+ * text of spaces alone inside a flex box is never drawn, whatever its
+ * white-space, so « samedi 12 juin » read « samedi12juin ». A no-break
+ * space is not white space to CSS, and keeps its width.
+ */
+export const shownLiteral = (text: string) => text.replace(/\s/g, ' ')
+
+/**
  * A day in words whose changed parts roll, after Arc UI's date picker
  * (https://uiarc.dev, MIT): from « samedi 12 juin 2027 » to « samedi 12
  * juillet 2027 », only « juillet » rolls, upwards when the date moves
@@ -95,7 +103,7 @@ export function RollingDate({
               className="relative inline-flex whitespace-pre"
             >
               {part.type === 'literal' ? (
-                words[index]
+                shownLiteral(words[index])
               ) : (
                 <AnimatePresence
                   mode="popLayout"

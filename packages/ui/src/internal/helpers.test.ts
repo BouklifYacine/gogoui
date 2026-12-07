@@ -4,7 +4,30 @@ import { passwordScore } from '../components/password-strength.tsx'
 import { pageWindow } from './page-window.ts'
 import { formatTypedDay, parseDay, parseTypedDay, toDay } from './days.ts'
 import { parseTypedNumber } from './numbers.ts'
+import { shownLiteral } from './rolling-date.tsx'
 import { maskTime, timeMatches, typedTime } from './times.ts'
+
+describe('the day in words', () => {
+  test('keeps its spaces where a flex box would drop them', () => {
+    const parts = new Intl.DateTimeFormat('fr-FR', {
+      dateStyle: 'full',
+    }).formatToParts(new Date(2027, 5, 5))
+    const shown = parts
+      .map((part) =>
+        part.type === 'literal' ? shownLiteral(part.value) : part.value,
+      )
+      .join('')
+    expect(shown).toBe('samedi 5 juin 2027')
+    // What CSS counts as white space: spaces, tabs and line breaks only.
+    const cssBlank = /^[ \t\n\r\f]*$/
+    expect(
+      parts.some(
+        (part) =>
+          part.type === 'literal' && cssBlank.test(shownLiteral(part.value)),
+      ),
+    ).toBe(false)
+  })
+})
 
 describe('days', () => {
   test('a day reads back as itself', () => {
