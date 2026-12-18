@@ -23,6 +23,8 @@ type BillingPriceProps = {
   decimals?: number
   /** An ISO 4217 code, the euro by default. */
   currency?: string
+  /** The amount's size: `lg` for a highlighted plan. `default` by default. */
+  size?: 'default' | 'lg'
   className?: string
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
   labels?: BillingPriceLabels
@@ -45,7 +47,8 @@ type BillingPriceProps = {
  *
  * **Key props**: `amount`, `was`, `period`, `decimals`, `currency`. The
  * amount is written by Intl in the provider's language (« 29 € »),
- * `labels` to change its words.
+ * `labels` to change its words. `size="lg"` shows a larger amount for a
+ * highlighted plan.
  *
  * **Motion**: the digits roll (`RollingNumber`); the former price opens in
  * width and the period changes width without a jump. With reduced motion
@@ -62,6 +65,7 @@ function BillingPrice({
   period,
   decimals = 0,
   currency = 'EUR',
+  size = 'default',
   className,
   labels,
 }: BillingPriceProps) {
@@ -95,7 +99,12 @@ function BillingPrice({
           className,
         )}
       >
-        <span className="text-3xl leading-none font-medium tracking-tight text-fg">
+        <span
+          className={cn(
+            size === 'lg' ? 'text-4xl' : 'text-3xl',
+            'leading-none font-medium tracking-tight text-fg',
+          )}
+        >
           <RollingNumber value={amount} format={format} />
         </span>
         <span className="inline-flex items-baseline pb-0.5 text-sm whitespace-nowrap text-fg-muted">

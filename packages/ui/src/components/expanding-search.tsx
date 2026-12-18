@@ -64,6 +64,12 @@ type ExpandingSearchProps = {
   onValueChange: (text: string) => void
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
   labels?: ExpandingSearchLabels
+  /**
+   * The closed pill as its glass alone below a wide screen (2xl): a crowded
+   * toolbar keeps one line on a laptop. A typed search still shows in it.
+   * Off by default.
+   */
+  compact?: boolean
 }
 
 /**
@@ -77,7 +83,8 @@ type ExpandingSearchProps = {
  * **States**: closed (pill), open, filled (stays open), cleared.
  *
  * **Key props**: `value` + `onValueChange`, `label` (« Rechercher un
- * client »), `labels` to change its words.
+ * client »), `labels` to change its words, `compact` for the glass alone
+ * below a wide screen.
  *
  * **Accessibility**: « / » opens it; Escape clears then closes it.
  *
@@ -90,6 +97,7 @@ function ExpandingSearch({
   value,
   onValueChange,
   labels,
+  compact = false,
 }: ExpandingSearchProps) {
   const messages = useGoGoUIMessages(labels)
   const [open, setOpen] = useState(false)
@@ -235,7 +243,12 @@ function ExpandingSearch({
                 onClick={openField}
                 className={cn(
                   'flex h-9 cursor-pointer items-center gap-2 rounded-[18px] whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-focus',
-                  'max-sm:w-9 max-sm:justify-center sm:ps-3 sm:pe-2',
+                  'max-sm:w-9 max-sm:justify-center',
+                  // Its words beside the glass need room on their left; the
+                  // glass alone is centred, with none.
+                  compact && !query
+                    ? 'max-2xl:w-9 max-2xl:justify-center 2xl:ps-3 2xl:pe-2'
+                    : 'sm:ps-3 sm:pe-2',
                   query && 'bg-primary-subtle text-fg',
                 )}
               >
@@ -249,14 +262,20 @@ function ExpandingSearch({
                 />
                 <span
                   aria-hidden="true"
-                  className="max-w-32 truncate max-sm:hidden"
+                  className={cn(
+                    'max-w-32 truncate max-sm:hidden',
+                    compact && !query && 'max-2xl:hidden',
+                  )}
                 >
                   {query || messages.search}
                 </span>
                 {!query && (
                   <Kbd
                     aria-hidden="true"
-                    className="max-sm:hidden pointer-coarse:hidden"
+                    className={cn(
+                      'max-sm:hidden pointer-coarse:hidden',
+                      compact && 'max-2xl:hidden',
+                    )}
                   >
                     /
                   </Kbd>

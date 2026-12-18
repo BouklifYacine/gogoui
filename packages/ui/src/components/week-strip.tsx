@@ -37,6 +37,12 @@ type WeekStripProps = {
   onWeekStep?: (step: 'previous' | 'next') => void
   /** A router link for each arrow instead of a button. */
   renderWeekLink?: (step: 'previous' | 'next') => ReactElement
+  /**
+   * What a screen reader reads for a day, in place of its date and
+   * « …, avec des dates »: `name` is the full date (« samedi 5 décembre »),
+   * `count` what the day holds.
+   */
+  dayLabel?: (day: { date: string; count: number; name: string }) => string
   className?: string
   /** Its words on this one only (« Semaine précédente »). */
   labels?: WeekStripLabels
@@ -59,7 +65,8 @@ const dayOf = (date: string) => new Date(`${date}T00:00:00Z`)
  * colour), with things (a dot).
  *
  * **Key props**: `days`, `value` + `onValueChange` (or `renderDayLink`),
- * `today`, `onWeekStep` (or `renderWeekLink`).
+ * `today`, `onWeekStep` (or `renderWeekLink`), `dayLabel` for the words a
+ * screen reader reads for a day.
  *
  * **Accessibility**: a `nav` named « Jours de la semaine »; each day says
  * its full date and whether it holds something; the picked day is
@@ -75,6 +82,7 @@ function WeekStrip({
   renderDayLink,
   onWeekStep,
   renderWeekLink,
+  dayLabel,
   className,
   labels,
 }: WeekStripProps) {
@@ -114,7 +122,13 @@ function WeekStrip({
                 busy={count > 0}
                 letter={letter.format(dayOf(date))}
                 number={dayOf(date).getUTCDate()}
-                name={count > 0 ? messages.weekDayWithItems(name) : name}
+                name={
+                  dayLabel
+                    ? dayLabel({ date, count, name })
+                    : count > 0
+                      ? messages.weekDayWithItems(name)
+                      : name
+                }
                 render={renderDayLink?.(date)}
                 onPick={onValueChange}
               />

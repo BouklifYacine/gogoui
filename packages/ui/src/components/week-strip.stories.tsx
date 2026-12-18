@@ -41,3 +41,26 @@ export const Basic = meta.story({
     )
   },
 })
+
+/**
+ * `dayLabel`: the words a screen reader reads for each day, here its
+ * number of items instead of « avec des dates ».
+ */
+export const WithDayLabel = meta.story({
+  render: function Render() {
+    const [day, setDay] = useState('2026-12-05')
+    return (
+      <WeekStrip
+        className="max-w-sm"
+        days={days}
+        value={day}
+        today="2026-12-02"
+        onValueChange={setDay}
+        onWeekStep={() => {}}
+        dayLabel={({ name, count }) =>
+          count > 0 ? `${name}, ${count} éléments` : name
+        }
+      />
+    )
+  },
+})

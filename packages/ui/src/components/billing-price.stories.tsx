@@ -18,6 +18,11 @@ const meta = preview.meta({
 export const Basic = meta.story({})
 
 /**
+ * `size="lg"`: a larger amount, for the highlighted plan.
+ */
+export const Large = meta.story({ args: { size: 'lg' } })
+
+/**
  * Cheaper than before: the former price, struck out, beside it.
  */
 export const WithFormerPrice = meta.story({

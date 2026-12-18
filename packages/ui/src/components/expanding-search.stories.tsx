@@ -26,3 +26,19 @@ export const Basic = meta.story({
     )
   },
 })
+
+/** `compact`: below a wide screen (2xl) the closed pill is its glass alone. */
+export const Compact = meta.story({
+  render: function Render() {
+    const [value, setValue] = useState('')
+    return (
+      <ExpandingSearch
+        id="search-compact"
+        label="Rechercher un client"
+        value={value}
+        onValueChange={setValue}
+        compact
+      />
+    )
+  },
+})
