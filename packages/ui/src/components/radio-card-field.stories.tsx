@@ -91,6 +91,29 @@ export const List = meta.story({
   },
 })
 
+/**
+ * Stacked cards, each on its own line with the radio at its right end:
+ * a long label keeps the card's full width instead of wrapping.
+ */
+export const RadioEnd = meta.story({
+  render: function Render() {
+    const [value, setValue] = useState<'option' | 'confirmed' | ''>('option')
+    return (
+      <RadioCardField
+        name="hold"
+        legend="Ce que vous posez"
+        radioEnd
+        options={[
+          { value: 'option', label: 'Une option, jusqu’à une échéance' },
+          { value: 'confirmed', label: 'Une date confirmée, tout de suite' },
+        ]}
+        value={value}
+        onValueChange={setValue}
+      />
+    )
+  },
+})
+
 const plans = [
   {
     value: 'essential',

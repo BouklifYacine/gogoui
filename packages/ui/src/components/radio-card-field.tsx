@@ -46,6 +46,11 @@ type RadioCardFieldProps<TValue extends string> = Omit<
   inline?: boolean
   /** Many one-line choices as one framed list, the radio on the right. */
   list?: boolean
+  /**
+   * Stacked cards with the radio at their right end, so the label starts
+   * on the card's left edge, as in an onboarding's choices.
+   */
+  radioEnd?: boolean
   /** Cards side by side, as many as fit this width (px) each. */
   minColumnWidth?: number
   /** The ring and the dot of the chosen card, the primary by default. */
@@ -59,8 +64,8 @@ type RadioCardFieldProps<TValue extends string> = Omit<
  * helps: a type of event, a plan, a payment mode. **Not for** plain short
  * options (`RadioGroup`) or more than 5 (`SelectField`).
  *
- * **Where**: in a form, stacked, side by side (`inline`,
- * `minColumnWidth`) or as a framed list (`list`).
+ * **Where**: in a form, stacked (the radio at the end with `radioEnd`),
+ * side by side (`inline`, `minColumnWidth`) or as a framed list (`list`).
  *
  * **States**: none chosen, chosen, disabled option (with its reason),
  * invalid.
@@ -69,7 +74,8 @@ type RadioCardFieldProps<TValue extends string> = Omit<
  * description?, meta?, disabled?, disabledReason? }[]`), `value` +
  * `onValueChange` (controlled) or `defaultValue` (uncontrolled), `error`,
  * `required`, `hideLegend`, `inline` (in a row), `list` (stacked lines),
- * `minColumnWidth` (a responsive grid), `color`.
+ * `radioEnd` (stacked cards, radio on the right), `minColumnWidth` (a
+ * responsive grid), `color`.
  *
  * **Motion** (after Arc UI, https://uiarc.dev, MIT): one ring glides from
  * the chosen card to the next, over its edge so no card changes size; the
@@ -95,6 +101,7 @@ function RadioCardField<TValue extends string>({
   hideLegend = false,
   inline = false,
   list = false,
+  radioEnd = false,
   minColumnWidth,
   color = 'primary',
 }: RadioCardFieldProps<TValue>) {
@@ -180,7 +187,10 @@ function RadioCardField<TValue extends string>({
                   onBlur={onBlur}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={description ? descriptionId : undefined}
-                  className={cn(list && 'order-last', details && 'mt-[3px]!')}
+                  className={cn(
+                    (list || radioEnd) && 'order-last',
+                    details && 'mt-[3px]!',
+                  )}
                 />
                 {OptionIcon && (
                   <span
