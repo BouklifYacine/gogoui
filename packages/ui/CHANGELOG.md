@@ -1,5 +1,39 @@
 # @gogoui/ui
 
+## 0.6.0
+
+Every new prop is optional; without it a component renders as in 0.5.0.
+
+### Fixes
+
+- d166260: FoldingSection shows its content at a desk again: folded, its panel is now `hidden="until-found"`, which Tailwind's reset leaves to `content-visibility` instead of an important `display: none` no utility could undo, and find-in-page opens it on a phone.
+- d166260: CopyLinkField no longer announces a copy twice to screen readers: only its own status line reads the result.
+
+### Forms
+
+- 59eaed8: NumberField takes `aria-invalid` and `aria-describedby` and hands them to its input, so in a FieldShell it turns red on an error and a screen reader hears its help and its error.
+- 68c4aaf: ColorField gains `hideLegend`, a `custom` slot under the tiles and a per-option `swatch`, so a project can store an id while painting another colour, or add its own picker.
+- 68c4aaf: DateRangePicker gains `applyOn="confirm"` (the period is sent only when « Valider » is pressed) and `timeZone` (which day is today), for a screen that reloads on each change.
+- 68c4aaf: FilterCheckboxGroup gains `multiple` (several boxes ticked, in two columns) and a `mark` slot before each name.
+
+### Records and lists
+
+- 59eaed8: StateLine takes `element="div"` for a line inside a list item that already holds it, so no list item sits inside another.
+- e187743: FactsStrip gains a `FactRow` that spans the whole band and an `as` prop (`dl`, `div` or `section`), for notes under the cells or cells that are links.
+- 747c67c: RowActionsMenu lines can be real links (`href` or a router `render`) and the menu's button is reachable with `triggerRef`, so focus can return to it.
+- 747c67c: QuickAction accepts `render`, so an action can be a router link instead of a plain anchor.
+
+### Navigation and search
+
+- 747c67c: PeriodNav takes `variant="grouped"`: outline arrows joined with « Aujourd'hui » between them, the title optional.
+- e187743: WeekStrip takes `dayLabel`, the words a screen reader reads for each day (such as its number of items) instead of the fixed « avec des dates ».
+- e187743: ExpandingSearch takes `compact`: below a wide screen the closed pill shows its glass alone, so a crowded toolbar keeps one line on a laptop.
+
+### Prices and blog
+
+- e187743: BillingPrice takes `size="lg"` for a highlighted plan's larger price.
+- 747c67c: BlogCard takes a `headingLevel` and a responsive cover (`srcSet`, `sizes`, `loading`, `fetchPriority`), for right-sized images and a correct heading outline.
+
 ## 0.5.0
 
 ### Minor Changes
