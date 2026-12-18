@@ -26,6 +26,8 @@ import { RowActionsMenu } from './row-actions-menu.tsx'
 
 /** A row's action: RowActionsMenu's, with a colour and a way to keep the row. */
 type SwipeAction = RowAction & {
+  /** A swipe runs it: always needed here, unlike a menu line that is a link. */
+  onSelect: () => void
   /** The revealed fill; `danger` when `destructive`, `neutral` otherwise. */
   color?: Color
   /** The row springs home after the action instead of leaving (« Marquer comme lu »). */

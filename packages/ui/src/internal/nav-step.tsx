@@ -13,6 +13,8 @@ type NavStepProps = {
   variant?: 'ghost' | 'outline'
   size?: 'icon-sm' | 'sm'
   className?: string
+  /** Marks it as a `button` slot, so a `ButtonGroup` joins its corners. */
+  grouped?: boolean
   children: ReactNode
 }
 
@@ -27,8 +29,10 @@ function NavStep({
   variant = 'ghost',
   size = 'icon-sm',
   className,
+  grouped = false,
   children,
 }: NavStepProps) {
+  const slot = grouped ? { 'data-slot': 'button' } : {}
   const content = (
     <>
       {children}
@@ -40,10 +44,12 @@ function NavStep({
     render,
     props: render
       ? {
+          ...slot,
           className: cn(buttonVariants({ variant, size }), className),
           children: content,
         }
       : {
+          ...slot,
           type: 'button',
           onClick,
           className: cn(buttonVariants({ variant, size }), className),

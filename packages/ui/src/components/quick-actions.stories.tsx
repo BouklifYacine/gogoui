@@ -15,6 +15,20 @@ const meta = preview.meta({
   parameters: { layout: 'padded' },
 })
 
+/** `render` makes an action a router link (here a plain `<a>` stands in). */
+export const RouterLink = meta.story({
+  render: () => (
+    <QuickActions aria-label="Actions pratiques" className="max-w-md">
+      <QuickAction icon={<PhoneIcon />} render={<a href="#ecrire" />}>
+        Écrire
+      </QuickAction>
+      <QuickAction icon={<CalendarPlusIcon />} onClick={() => {}}>
+        Agenda
+      </QuickAction>
+    </QuickActions>
+  ),
+})
+
 /** Under a visit's when and where: call, get there, keep it. */
 export const Place = meta.story({
   render: () => (

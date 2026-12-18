@@ -18,6 +18,21 @@ const weeks = [
   '14 – 20 déc. 2026',
 ]
 
+/**
+ * `variant="grouped"`: outline arrows joined with « Aujourd'hui » between
+ * them, always there, and no title (the page writes the period elsewhere).
+ */
+export const Grouped = meta.story({
+  args: {
+    'aria-label': 'Changer de période',
+    variant: 'grouped',
+    labels: {
+      periodPrevious: 'Semaine précédente',
+      periodNext: 'Semaine suivante',
+    },
+  },
+})
+
 /** A week between two arrows; « Aujourd'hui » once away from this week. */
 export const Week = meta.story({
   render: function Render() {

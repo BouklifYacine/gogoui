@@ -57,6 +57,25 @@ export const Featured = meta.story({
 })
 
 /**
+ * A cover that loads at the size its place needs (`srcSet`, `sizes`), the
+ * first card of a list at once (`loading="eager"`, `fetchPriority="high"`),
+ * under a page's own title as an `h2` (`headingLevel`).
+ */
+export const ResponsiveCover = meta.story({
+  args: {
+    headingLevel: 2,
+    image: {
+      src: demoImage('vineyard'),
+      alt: 'Illustration : vignes dorées en fin d’été',
+      srcSet: `${demoImage('vineyard')} 1200w`,
+      sizes: '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw',
+      loading: 'eager',
+      fetchPriority: 'high',
+    },
+  },
+})
+
+/**
  * Without image, author or reading time: the words alone.
  */
 export const WordsOnly = meta.story({

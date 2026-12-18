@@ -1,3 +1,5 @@
+import type { Ref } from 'react'
+
 import { GoGoIcon } from '../internal/gogo-icon.tsx'
 
 import { useGoGoUIMessages } from '../i18n/messages-context.ts'
@@ -18,7 +20,17 @@ type RowActionsMenuLabels = Partial<Pick<GoGoUIMessages, 'rowActions'>>
 type RowActionsMenuProps = {
   /** What the row is called, for a screen reader (« Actions « Grange » »). */
   name: string
+  /**
+   * The lines: `{ label, onSelect, icon?, destructive?, disabled? }`; a
+   * line may be a link with `href` (`mailto:`, `tel:`) or `render` (a
+   * router `<Link />`) instead of `onSelect`.
+   */
   actions: RowAction[]
+  /**
+   * The « … » button, for returning focus to it (a confirm dialog's
+   * `finalFocus`) once an action has closed the menu.
+   */
+  triggerRef?: Ref<HTMLButtonElement>
   /** While an action runs (« Archivage… »): the button spins and says it. */
   pending?: string
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
@@ -46,6 +58,7 @@ type RowActionsMenuProps = {
 function RowActionsMenu({
   name,
   actions,
+  triggerRef,
   pending,
   labels,
 }: RowActionsMenuProps) {
@@ -56,6 +69,7 @@ function RowActionsMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        ref={triggerRef}
         render={
           <Button
             variant="ghost"

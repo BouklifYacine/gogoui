@@ -37,6 +37,26 @@ export const Basic = meta.story({
 })
 
 /**
+ * A line can be a real link: `href` (`mailto:`, `tel:`, a page) or `render`
+ * with a router `<Link />`. `triggerRef` reaches the « … » button, for a
+ * confirm dialog's `finalFocus`.
+ */
+export const Links = meta.story({
+  args: {
+    name: 'Grange',
+    actions: [
+      { label: 'Envoyer un e-mail', href: 'mailto:contact@example.com' },
+      { label: 'Appeler', href: 'tel:+33612345678' },
+      {
+        label: 'Voir la fiche',
+        render: <a href="#fiche" />,
+      },
+      { label: 'Supprimer', destructive: true, onSelect: noop },
+    ],
+  },
+})
+
+/**
  * While an action runs, the button spins and says what is happening.
  */
 export const Pending = meta.story({

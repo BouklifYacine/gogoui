@@ -5,6 +5,7 @@ import { useGoGoUIMessages } from '../i18n/messages-context.ts'
 import type { GoGoUIMessages } from '../i18n/messages.ts'
 import { NavStep } from '../internal/nav-step.tsx'
 import { cn } from '../lib/cn.ts'
+import { ButtonGroup } from './button-group.tsx'
 
 /** The words PeriodNav writes, to change on one PeriodNav only. */
 type PeriodNavLabels = Partial<
@@ -17,8 +18,18 @@ type PeriodStep = 'previous' | 'next' | 'today'
 type PeriodNavProps = {
   /** What is shown, for a screen reader: « Semaine affichée ». */
   'aria-label': string
-  /** The period shown, between the arrows: « 30 nov. – 6 déc. 2026 ». */
-  title: ReactNode
+  /**
+   * The period shown, between the arrows: « 30 nov. – 6 déc. 2026 ». Leave
+   * it out when the page already writes the period elsewhere: the nav stays
+   * named by its `aria-label`.
+   */
+  title?: ReactNode
+  /**
+   * `default`: ghost arrows around the title. `grouped`: one outline
+   * `ButtonGroup` « ‹ Aujourd'hui › » with « Aujourd'hui » between the
+   * arrows; the title, if any, follows it.
+   */
+  variant?: 'default' | 'grouped'
   /** Called by a button; leave out when `renderLink` gives links. */
   onStep?: (step: PeriodStep) => void
   /**
@@ -26,7 +37,11 @@ type PeriodNavProps = {
    * `renderLink={(step) => <Link to="." search={…} />}`.
    */
   renderLink?: (step: PeriodStep) => ReactElement
-  /** « Aujourd'hui » after the arrows: only when today is not shown. */
+  /**
+   * « Aujourd'hui » after the arrows (between them when `grouped`): only
+   * when today is not shown. Off by default; on by default when `grouped`,
+   * where it is always there.
+   */
   showToday?: boolean
   className?: string
   /** Its words on this one only (« Semaine précédente »). */
@@ -43,8 +58,9 @@ type PeriodNavProps = {
  *
  * **Where**: over what the period shows, the whole width.
  *
- * **Key props**: `title`, `onStep` or `renderLink`, `showToday`,
- * `labels` (name the period: « Semaine précédente »).
+ * **Key props**: `title` (optional), `variant` (`grouped`: outline arrows
+ * joined with « Aujourd'hui » between them), `onStep` or `renderLink`,
+ * `showToday`, `labels` (name the period: « Semaine précédente »).
  *
  * **Accessibility**: a `nav` named by its `aria-label`; each arrow says
  * where it goes.
@@ -53,14 +69,61 @@ type PeriodNavProps = {
  */
 function PeriodNav({
   title,
+  variant = 'default',
   onStep,
   renderLink,
-  showToday = false,
+  showToday,
   className,
   labels,
   ...props
 }: PeriodNavProps) {
   const messages = useGoGoUIMessages(labels)
+  if (variant === 'grouped') {
+    return (
+      <nav
+        data-slot="period-nav"
+        className={cn('flex items-center gap-2', className)}
+        {...props}
+      >
+        <ButtonGroup>
+          <NavStep
+            grouped
+            variant="outline"
+            render={renderLink?.('previous')}
+            onClick={() => onStep?.('previous')}
+            label={messages.periodPrevious}
+          >
+            <CaretLeftIcon aria-hidden="true" />
+          </NavStep>
+          {showToday !== false && (
+            <NavStep
+              grouped
+              variant="outline"
+              size="sm"
+              render={renderLink?.('today')}
+              onClick={() => onStep?.('today')}
+            >
+              {messages.periodToday}
+            </NavStep>
+          )}
+          <NavStep
+            grouped
+            variant="outline"
+            render={renderLink?.('next')}
+            onClick={() => onStep?.('next')}
+            label={messages.periodNext}
+          >
+            <CaretRightIcon aria-hidden="true" />
+          </NavStep>
+        </ButtonGroup>
+        {title && (
+          <span className="min-w-0 flex-1 truncate text-sm font-medium">
+            {title}
+          </span>
+        )}
+      </nav>
+    )
+  }
   return (
     <nav
       data-slot="period-nav"
@@ -74,9 +137,13 @@ function PeriodNav({
       >
         <CaretLeftIcon aria-hidden="true" />
       </NavStep>
-      <span className="min-w-0 flex-1 truncate text-center text-sm font-medium">
-        {title}
-      </span>
+      {title ? (
+        <span className="min-w-0 flex-1 truncate text-center text-sm font-medium">
+          {title}
+        </span>
+      ) : (
+        <span aria-hidden="true" className="flex-1" />
+      )}
       <NavStep
         render={renderLink?.('next')}
         onClick={() => onStep?.('next')}
@@ -84,7 +151,7 @@ function PeriodNav({
       >
         <CaretRightIcon aria-hidden="true" />
       </NavStep>
-      {showToday && (
+      {(showToday ?? false) && (
         <NavStep
           render={renderLink?.('today')}
           onClick={() => onStep?.('today')}

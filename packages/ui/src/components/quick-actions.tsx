@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { useRender } from '@base-ui/react/use-render'
 
 import { cn } from '../lib/cn.ts'
 
@@ -49,6 +50,12 @@ type QuickActionProps = {
   /** A link that opens a new tab. */
   external?: boolean
   onClick?: () => void
+  /**
+   * The element to render instead of the plain `<a>`, Base UI style: a
+   * router link, `render={<Link to="/demandes/$id" params={…} />}`. It
+   * takes the action's place whatever `href` says.
+   */
+  render?: ReactElement
   className?: string
 }
 
@@ -63,6 +70,7 @@ function QuickAction({
   href,
   external = false,
   onClick,
+  render,
   className,
 }: QuickActionProps) {
   const content = (
@@ -73,6 +81,18 @@ function QuickAction({
       {children}
     </>
   )
+  // A router link brings its own href; the plain <a> below keeps today's.
+  const custom = useRender({
+    defaultTagName: 'a',
+    render,
+    enabled: render !== undefined,
+    props: {
+      'data-slot': 'quick-action',
+      className: cn(actionClassName, className),
+      children: content,
+    },
+  })
+  if (render) return custom
   if (href) {
     return (
       <a

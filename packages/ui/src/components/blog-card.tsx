@@ -8,6 +8,20 @@ import { cn } from '../lib/cn.ts'
 /** The words BlogCard writes, to change on one BlogCard only. */
 type BlogCardLabels = Partial<Pick<GoGoUIMessages, 'blogReadingTime'>>
 
+/** A card's cover: its address, its description and how the browser loads it. */
+type BlogCardImage = {
+  src: string
+  alt: string
+  /** Copies of the cover at several widths (`a-400.jpg 400w, a-800.jpg 800w`). */
+  srcSet?: string
+  /** The width the cover takes on screen, to pick a copy of `srcSet`. */
+  sizes?: string
+  /** `eager` for a card in sight on arrival; default `lazy` (`eager` when featured). */
+  loading?: 'eager' | 'lazy'
+  /** `high` for the cover that is the page's largest paint. */
+  fetchPriority?: 'high' | 'low' | 'auto'
+}
+
 type BlogCardProps = {
   title: string
   /** The post's page. */
@@ -20,7 +34,9 @@ type BlogCardProps = {
   /** Minutes of reading: « 6 min de lecture ». */
   readingTime?: number
   author?: string
-  image?: { src: string; alt: string }
+  image?: BlogCardImage
+  /** The title's heading level: 3 under a section's h2 (default), 2 when the card is a main item. */
+  headingLevel?: 2 | 3
   /** `featured`: the large card at the top of an index, image beside the words. */
   variant?: 'default' | 'featured'
   /**
@@ -50,7 +66,10 @@ type BlogCardProps = {
  *
  * **Key props**: `title`, `href` (or `linkRender` for a router link),
  * `date`, `category`, `excerpt`, `readingTime`, `author`, `image`,
- * `variant` (default, featured), `labels` to change its words.
+ * `variant` (default, featured), `headingLevel` (3 by default, 2 when the
+ * card is not under a section title), `image` (`srcSet`, `sizes`,
+ * `loading`, `fetchPriority` for a responsive, eager first cover),
+ * `labels` to change its words.
  *
  * **Accessibility**: the link is the title alone, stretched over the card,
  * so its name stays short; an `h3`; the day is a `<time>`. Still with
@@ -67,6 +86,7 @@ function BlogCard({
   readingTime,
   author,
   image,
+  headingLevel = 3,
   variant = 'default',
   linkRender,
   className,
@@ -74,6 +94,7 @@ function BlogCard({
 }: BlogCardProps) {
   const messages = useGoGoUIMessages(labels)
   const featured = variant === 'featured'
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const day = new Intl.DateTimeFormat(messages.intlLocale, {
     dateStyle: 'medium',
     timeZone: 'UTC',
@@ -117,7 +138,10 @@ function BlogCard({
             <img
               src={image.src}
               alt={image.alt}
-              loading={featured ? 'eager' : 'lazy'}
+              srcSet={image.srcSet}
+              sizes={image.sizes}
+              fetchPriority={image.fetchPriority}
+              loading={image.loading ?? (featured ? 'eager' : 'lazy')}
               decoding="async"
               className="block size-full object-cover transition-transform duration-(--motion-considered) ease-standard group-hover/blog-card:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/blog-card:scale-100"
             />
@@ -133,7 +157,7 @@ function BlogCard({
             )}
             <time dateTime={date}>{day}</time>
           </p>
-          <h3
+          <Heading
             className={cn(
               'text-lg font-medium text-balance text-fg transition-colors duration-(--motion-fast) ease-standard',
               featured
@@ -142,7 +166,7 @@ function BlogCard({
             )}
           >
             {link}
-          </h3>
+          </Heading>
           {excerpt && (
             <p
               className={cn(
@@ -175,4 +199,4 @@ function BlogCard({
 }
 
 export { BlogCard }
-export type { BlogCardProps, BlogCardLabels }
+export type { BlogCardProps, BlogCardLabels, BlogCardImage }

@@ -11,6 +11,7 @@ import { duration, ease, spring } from '../internal/motion.ts'
 import { MotionScope } from '../internal/motion-scope.tsx'
 import { cn } from '../lib/cn.ts'
 import { BlogCard } from './blog-card.tsx'
+import type { BlogCardImage } from './blog-card.tsx'
 import {
   Pagination,
   PaginationButton,
@@ -34,7 +35,8 @@ type BlogPost = {
   excerpt?: string
   readingTime?: number
   author?: string
-  image?: { src: string; alt: string }
+  /** The cover; `srcSet`, `sizes`, `loading` and `fetchPriority` go to the card. */
+  image?: BlogCardImage
   /** Shown large on page 1, rather than the newest post. */
   featured?: boolean
 }
