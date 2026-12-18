@@ -87,8 +87,16 @@ function FoldingSection({
           />
         </CollapsibleTrigger>
       </h2>
-      {/* Always shown at a desk, whatever the phone's fold says. */}
-      <CollapsibleContent keepMounted className="md:block!">
+      {/* Always shown at a desk, whatever the phone's fold says. Folded,
+          the panel is hidden="until-found": Tailwind's reset hides plain
+          [hidden] with !important in its base layer, which no utility can
+          undo, so `md:block!` left the content hidden at a desk. Until-found
+          is only content-visibility: hidden, which a utility can undo, and
+          the browser's find-in-page opens it on a phone. */}
+      <CollapsibleContent
+        hiddenUntilFound
+        className="md:[content-visibility:visible]"
+      >
         <div className="flex flex-col gap-4 max-md:pt-3">{children}</div>
       </CollapsibleContent>
     </Collapsible>

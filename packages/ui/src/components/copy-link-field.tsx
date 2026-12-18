@@ -78,6 +78,8 @@ function CopyLinkField({
           text={value}
           label={copyLabel ?? messages.copyLink}
           onResult={said}
+          // The field's own status line below says the result: not twice.
+          announce={false}
         />
       </div>
       {/* Always in the page: a live region added later is not read. */}
