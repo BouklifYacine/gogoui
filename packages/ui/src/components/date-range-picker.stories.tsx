@@ -81,3 +81,24 @@ export const WithPresets = meta.story({
     )
   },
 })
+
+/**
+ * `applyOn="confirm"` holds the clicks until « Valider »: `onChange` is
+ * called once, with the whole period. Closing any other way drops them.
+ * `timeZone` decides which day is today (the dot, the month it opens on).
+ */
+export const ConfirmToApply = meta.story({
+  render: function Render() {
+    const [range, setRange] = useState<{ from?: string; to?: string }>({})
+    return (
+      <DateRangePicker
+        from={range.from}
+        to={range.to}
+        onChange={setRange}
+        applyOn="confirm"
+        timeZone="Europe/Paris"
+        presets={useDateRangePresets('Europe/Paris')}
+      />
+    )
+  },
+})

@@ -1,4 +1,5 @@
 import { CheckIcon } from '@phosphor-icons/react'
+import type { ReactNode } from 'react'
 
 import { useGoGoUIMessages } from '../i18n/messages-context.ts'
 import type { GoGoUIMessages } from '../i18n/messages.ts'
@@ -20,8 +21,20 @@ type ColorFieldLabels = Partial<Pick<GoGoUIMessages, 'chosenColor'>>
 type ColorFieldProps = Omit<FieldValueProps<string>, 'description'> & {
   legend: string
   description?: string
-  /** The colours offered: a CSS colour and its name. */
-  options: readonly { value: string; label: string }[]
+  /**
+   * The colours offered: a name and the stored `value` (a CSS colour or a
+   * token). `swatch` is the colour painted on the tile when it is not the
+   * stored value (a project that stores an id, or draws a shade of the
+   * colour); without it the tile paints `value`.
+   */
+  options: readonly { value: string; label: string; swatch?: string }[]
+  /** Reads the legend to a screen reader only, when the title already says it. Default `false`. */
+  hideLegend?: boolean
+  /**
+   * Shown under the tiles: any shade besides them (a picker, a code field),
+   * with its own words and its own blur.
+   */
+  custom?: ReactNode
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
   labels?: ColorFieldLabels
 }
@@ -34,6 +47,8 @@ type ColorFieldProps = Omit<FieldValueProps<string>, 'description'> & {
  * **Key props**: `legend`, `options` (`{ value, label }[]`, value a CSS
  * colour or a token), `value` + `onValueChange` (controlled) or
  * `defaultValue` (uncontrolled), `description`, `error`,
+ * `hideLegend`, `custom` (a node under the tiles), `swatch` on an option
+ * (the painted colour, when it is not the stored `value`), `onBlur`,
  * `labels` to change its words.
  *
  * **Accessibility**: each colour has a name in words.
@@ -52,6 +67,8 @@ function ColorField({
   onBlur,
   options,
   labels,
+  hideLegend = false,
+  custom,
 }: ColorFieldProps) {
   const ids = useFieldIds(id, name)
   const [value, setValue] = useControllableState({
@@ -71,7 +88,10 @@ function ColorField({
         error && ids.errorId,
       )}
     >
-      <FieldLegend id={legendId} className={cn(error && 'text-danger-fg')}>
+      <FieldLegend
+        id={legendId}
+        className={cn(error && 'text-danger-fg', hideLegend && 'sr-only')}
+      >
         {legend}
       </FieldLegend>
       {description && (
@@ -105,7 +125,7 @@ function ColorField({
               <span
                 aria-hidden="true"
                 className="flex size-9 items-center justify-center rounded-lg ring-offset-2 ring-offset-surface group-has-data-checked:ring-2 group-has-data-checked:ring-fg"
-                style={{ backgroundColor: color.value }}
+                style={{ backgroundColor: color.swatch ?? color.value }}
               >
                 <CheckIcon
                   weight="bold"
@@ -117,6 +137,7 @@ function ColorField({
           )
         })}
       </RadioGroup>
+      {custom}
       {chosen && (
         <p className="text-sm text-fg-muted">{chosenColor(chosen.label)}</p>
       )}

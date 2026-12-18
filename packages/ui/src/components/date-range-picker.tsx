@@ -8,7 +8,7 @@ import { useGoGoUIMessages } from '../i18n/messages-context.ts'
 import type { GoGoUIMessages } from '../i18n/messages.ts'
 import type { Color } from '../internal/colors.ts'
 import { DatePopup } from '../internal/date-popup.tsx'
-import { formatTypedDay, parseDay, toDay } from '../internal/days.ts'
+import { formatTypedDay, parseDay, todayIn, toDay } from '../internal/days.ts'
 import { spring } from '../internal/motion.ts'
 import { MotionScope } from '../internal/motion-scope.tsx'
 import { RollingWords } from '../internal/rolling-words.tsx'
@@ -53,6 +53,20 @@ type DateRangePickerProps = {
   maxDays?: number
   /** The chosen days' colour; the primary by default. */
   color?: Color
+  /**
+   * When the choice reaches `onChange`. `'change'` (default): at each click,
+   * « Valider » only closes the panel. `'confirm'`: the clicks are held in a
+   * draft and sent in one `onChange` by « Valider » (`messages.confirm`);
+   * closing any other way drops the draft. « Effacer » still clears at once.
+   * Use `'confirm'` when each change reloads something.
+   */
+  applyOn?: 'change' | 'confirm'
+  /**
+   * The IANA zone (« Europe/Paris ») that decides which day is today: the dot
+   * on the calendar and the month it opens on when nothing is chosen. Days
+   * stay plain "YYYY-MM-DD". By default, the visitor's own zone.
+   */
+  timeZone?: string
   className?: string
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
   labels?: DateRangePickerLabels
@@ -70,13 +84,14 @@ const capitalize = (text: string) =>
  * days, this month, last month, the next 30 days.
  *
  * **Use it for** `<DateRangePicker presets={useDateRangePresets()} />`.
+ * Pass the same `timeZone` as the picker to count from today in that zone.
  *
  * @summary The usual period shortcuts, from today.
  */
-function useDateRangePresets(): DateRangePreset[] {
+function useDateRangePresets(timeZone?: string): DateRangePreset[] {
   const messages = useGoGoUIMessages()
   // Read once: the shortcuts do not move while the page is open.
-  const [today] = useState(() => new Date())
+  const [today] = useState(() => (timeZone ? todayIn(timeZone) : new Date()))
   const day = (offset: number) => {
     const date = new Date(today)
     date.setDate(date.getDate() + offset)
@@ -139,7 +154,9 @@ function useTimeDirection(time: number | null) {
  *
  * **Key props**: `from`, `to`, `onChange`, `placeholder`, `presets`
  * (`useDateRangePresets()` gives the usual ones: 7 days, this month…),
- * `minDays`, `maxDays`, `disabledDates`, `color`, `labels` to change its words.
+ * `minDays`, `maxDays`, `disabledDates`, `color`, `applyOn` (`'confirm'`
+ * sends the period only on « Valider »), `timeZone` (which day is today),
+ * `labels` to change its words.
  *
  * **Accessibility**: the button says the chosen period in words; the
  * calendar opens on the period (arrows work at once); the length, or the
@@ -159,6 +176,8 @@ function DateRangePicker({
   minDays,
   maxDays,
   color,
+  applyOn = 'change',
+  timeZone,
   className,
   labels,
 }: DateRangePickerProps) {
@@ -170,18 +189,38 @@ function DateRangePicker({
   const highlightId = useId()
   const [open, setOpen] = useState(false)
   const count = isMobile ? 1 : 2
-  const selected: DateRange | undefined =
+  const applied: DateRange | undefined =
     from || to ? { from: parseDay(from), to: parseDay(to) } : undefined
+  // The clicks held until « Valider » (applyOn="confirm"): the calendar,
+  // the shortcuts and the count show them, the button keeps the applied one.
+  const [draft, setDraft] = useState<DateRange | undefined>(applied)
+  const deferred = applyOn === 'confirm'
+  const selected = deferred ? draft : applied
+  const today = todayIn(timeZone)
   const [month, setMonth] = useState(() =>
-    firstOfMonth(selected?.from ?? selected?.to ?? new Date()),
+    firstOfMonth(selected?.from ?? selected?.to ?? today),
   )
+  const toRange = (range: DateRange | undefined) => ({
+    from: range?.from ? toDay(range.from) : undefined,
+    to: range?.to ? toDay(range.to) : undefined,
+  })
+  const shownFrom = deferred ? toRange(draft).from : from
+  const shownTo = deferred ? toRange(draft).to : to
+  /** A choice: sent at once, or held in the draft. */
+  const choose = (range: { from?: string; to?: string }) => {
+    if (deferred) {
+      setDraft({ from: parseDay(range.from), to: parseDay(range.to) })
+    } else {
+      onChange(range)
+    }
+  }
   const typed = (day: string | undefined) =>
     day ? formatTypedDay(day, messages.dayOrder) : undefined
   const label = messages.dateRange(typed(from), typed(to))
   const words = capitalize(label ?? placeholder ?? messages.pickDates)
   const direction = useTimeDirection(
-    selected
-      ? (selected.from?.getTime() ?? 0) * 2 + (selected.to?.getTime() ?? 0)
+    applied
+      ? (applied.from?.getTime() ?? 0) * 2 + (applied.to?.getTime() ?? 0)
       : null,
   )
 
@@ -222,11 +261,12 @@ function DateRangePicker({
       onOpenChange={(next) => {
         // Opens on the chosen period, or on this month.
         if (next) {
+          setDraft(applied)
           setMonth(
             firstOfMonth(
-              selected?.to && count === 1
-                ? selected.to
-                : (selected?.from ?? selected?.to ?? new Date()),
+              applied?.to && count === 1
+                ? applied.to
+                : (applied?.from ?? applied?.to ?? today),
             ),
           )
         }
@@ -260,7 +300,8 @@ function DateRangePicker({
             >
               <MotionScope>
                 {presets.map((preset) => {
-                  const chosen = preset.from === from && preset.to === to
+                  const chosen =
+                    preset.from === shownFrom && preset.to === shownTo
                   return (
                     <button
                       key={preset.label}
@@ -268,7 +309,7 @@ function DateRangePicker({
                       aria-pressed={chosen}
                       className="relative isolate flex h-8 shrink-0 items-center rounded-xl px-3 text-start text-sm whitespace-nowrap text-fg-muted transition-[color,background-color] duration-(--motion-fast) ease-standard hover:text-fg focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus aria-pressed:font-medium aria-pressed:text-fg not-aria-pressed:hover:bg-hover motion-reduce:transition-none"
                       onClick={() => {
-                        onChange({ from: preset.from, to: preset.to })
+                        choose({ from: preset.from, to: preset.to })
                         const start = parseDay(preset.from)
                         const end = parseDay(preset.to)
                         if (start && end) {
@@ -300,12 +341,8 @@ function DateRangePicker({
             selected={selected}
             month={month}
             onMonthChange={setMonth}
-            onSelect={(range: DateRange | undefined) =>
-              onChange({
-                from: range?.from ? toDay(range.from) : undefined,
-                to: range?.to ? toDay(range.to) : undefined,
-              })
-            }
+            onSelect={(range: DateRange | undefined) => choose(toRange(range))}
+            today={timeZone ? today : undefined}
             disabled={disabledDates}
             excludeDisabled={disabledDates !== undefined}
             min={minDays}
@@ -328,12 +365,23 @@ function DateRangePicker({
             <Button
               variant="ghost"
               size="sm"
-              disabled={!from && !to}
-              onClick={() => onChange({})}
+              disabled={!shownFrom && !shownTo && !from && !to}
+              onClick={() => {
+                setDraft(undefined)
+                onChange({})
+              }}
             >
               {messages.clearDates}
             </Button>
-            <Button size="sm" onClick={() => setOpen(false)}>
+            <Button
+              size="sm"
+              onClick={() => {
+                if (deferred) {
+                  onChange(toRange(draft))
+                }
+                setOpen(false)
+              }}
+            >
               {messages.confirm}
             </Button>
           </div>

@@ -43,3 +43,37 @@ export const Basic = meta.story({
     )
   },
 })
+
+/**
+ * Tiles that paint a shade of the stored value (`swatch`), a hidden legend
+ * (the section title already says it) and a `custom` slot under the tiles
+ * for any other colour, with its own words.
+ */
+export const SwatchAndCustom = meta.story({
+  render: function Render() {
+    const [value, setValue] = useState('blue')
+    return (
+      <ColorField
+        name="shade"
+        legend="Couleur"
+        hideLegend
+        options={[
+          { value: 'blue', label: 'Bleu', swatch: '#2563eb' },
+          { value: 'green', label: 'Vert', swatch: '#059669' },
+          { value: 'red', label: 'Rouge', swatch: '#dc2626' },
+        ]}
+        value={value}
+        onValueChange={setValue}
+        custom={
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="color"
+              onChange={(event) => setValue(event.target.value)}
+            />
+            Une autre couleur
+          </label>
+        }
+      />
+    )
+  },
+})

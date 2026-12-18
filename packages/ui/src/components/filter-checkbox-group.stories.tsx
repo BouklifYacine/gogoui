@@ -63,3 +63,25 @@ export const InFilterMenu = meta.story({
     )
   },
 })
+
+/**
+ * `multiple`: several boxes can be ticked, in two columns, with a `mark`
+ * (a logo or an icon) before each name. Folded in a `FilterMenu`, the line
+ * lists the ticked names.
+ */
+export const Multiple = meta.story({
+  render: function Render() {
+    const [checked, setChecked] = useState<Status[]>(['todo', 'doing'])
+    return (
+      <FilterCheckboxGroup
+        multiple
+        legend="Statut"
+        icon={FlagIcon}
+        options={statuses}
+        checked={checked}
+        onCheckedChange={setChecked}
+        mark={() => <FlagIcon aria-hidden="true" className="size-4" />}
+      />
+    )
+  },
+})

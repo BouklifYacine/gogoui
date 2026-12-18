@@ -53,3 +53,22 @@ export function parseTypedDay(
   const day = `${String(year)}-${monthText.padStart(2, '0')}-${dayText.padStart(2, '0')}`
   return parseDay(day) ? day : null
 }
+
+/**
+ * Today's day as a local-midnight date, read in a time zone ("Europe/Paris")
+ * rather than the visitor's: a day is plain "YYYY-MM-DD", so only « which day
+ * is it now » depends on the zone. Without a zone, the visitor's own today.
+ */
+export function todayIn(timeZone?: string): Date {
+  if (!timeZone) {
+    const now = new Date()
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  }
+  const day = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+  return parseDay(day) ?? new Date()
+}
