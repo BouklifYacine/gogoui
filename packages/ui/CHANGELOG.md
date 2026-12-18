@@ -11,6 +11,13 @@
 - 04f3817: New PhotoGallery (a mosaic at a desk, a carousel on a phone), PhotoLightbox and SortablePhotoGrid (photos put in order by dragging, with the keyboard too). SortablePhotoGrid needs the optional `@dnd-kit/core`, `@dnd-kit/sortable` and `@dnd-kit/utilities`.
 - 97e9ea2: New ResourceTimeline: one line per resource and one column per day, each booking a bar across its days, how many are taken above them, a free day a button to hold it.
 - 5c50d17: New StateIcon, StateLines and StateLine (a schedule or a to-do list, each line its state, title, amount and buttons), FactsStrip and FactCell, NextStepCard, FoldingSection (open at a desk, folded on a phone), QuickActions, PageBanner and CookieBanner.
+- FilterChips takes an optional decorative icon before each filter label.
+
+### Patch Changes
+
+- 36524c6: DateField keeps spaces in the day written in words.
+- ea644d3: RadioCardField takes `radioEnd` to place the radio at the right end of stacked cards.
+- HoldToConfirm updates its visible label immediately when motion is reduced, keeping it in sync with its accessible name.
 
 ## 0.4.2
 

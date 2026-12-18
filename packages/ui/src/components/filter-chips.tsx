@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { GoGoIcon } from '../internal/gogo-icon.tsx'
 
 import { useGoGoUIMessages } from '../i18n/messages-context.ts'
@@ -9,6 +11,8 @@ type FilterChip = {
   /** Unique in the list: the chip's id is built from it. */
   id: string
   label: string
+  /** Before the label: a logo or an icon (a source's mark). Decorative. */
+  icon?: ReactNode
   onRemove: () => void
 }
 
@@ -83,6 +87,7 @@ function FilterChips({
           className="gap-1.5 rounded-md bg-tray pe-2 font-normal"
           onClick={() => remove(index)}
         >
+          {chip.icon}
           {chip.label}
           <GoGoIcon
             name="close"

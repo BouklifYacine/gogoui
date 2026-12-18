@@ -77,6 +77,13 @@ export function HoldFace({
 }) {
   const reduce = useReduceMotion()
   const showIcon = icon !== undefined || stage !== 'idle'
+  const textProps = {
+    'data-text': mirror ? text : undefined,
+    className: cn(
+      'block whitespace-nowrap',
+      mirror && 'before:content-[attr(data-text)]',
+    ),
+  }
 
   return (
     <span className="inline-flex items-center whitespace-nowrap">
@@ -130,25 +137,26 @@ export function HoldFace({
             {text}
           </span>
         )}
-        <AnimatePresence mode="popLayout" initial={false}>
-          <m.span
-            key={text}
-            data-text={mirror ? text : undefined}
-            className={cn(
-              'block whitespace-nowrap',
-              mirror && 'before:content-[attr(data-text)]',
-            )}
-            initial={reduce ? fadeIn : textIn}
-            animate={rest}
-            exit={reduce ? fadeOut : textOut}
-            transition={{
-              duration: reduce ? duration.fast : duration.standard,
-              ease: ease.enter,
-            }}
-          >
-            {mirror ? null : text}
-          </m.span>
-        </AnimatePresence>
+        {reduce ? (
+          // Replace the words immediately so they match the button's name.
+          <span {...textProps}>{mirror ? null : text}</span>
+        ) : (
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.span
+              key={text}
+              {...textProps}
+              initial={textIn}
+              animate={rest}
+              exit={textOut}
+              transition={{
+                duration: duration.standard,
+                ease: ease.enter,
+              }}
+            >
+              {mirror ? null : text}
+            </m.span>
+          </AnimatePresence>
+        )}
       </m.span>
     </span>
   )
