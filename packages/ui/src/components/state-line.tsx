@@ -48,6 +48,11 @@ type StateLineProps = {
   actionsAlign?: 'name' | 'center'
   /** Its words on this one only, over GoGoUIProvider's `messages`. */
   labels?: StateLineLabels
+  /**
+   * « div » inside a list item that already holds it (a line folded in its
+   * own animated item); « li » by default, in `StateLines`.
+   */
+  element?: 'li' | 'div'
 }
 
 /**
@@ -102,6 +107,7 @@ function StateLine({
   actionsWidth = 'fixed',
   actionsAlign = 'name',
   labels,
+  element: Line = 'li',
 }: StateLineProps) {
   const messages = useGoGoUIMessages(labels)
   const stateWords: Record<LineState, string> = {
@@ -112,7 +118,7 @@ function StateLine({
     upcoming: messages.stateUpcoming,
   }
   return (
-    <li
+    <Line
       data-slot="state-line"
       className={cn(
         // Relative: a title may stretch its link over the whole line.
@@ -157,7 +163,7 @@ function StateLine({
       >
         {actions}
       </div>
-    </li>
+    </Line>
   )
 }
 

@@ -7,6 +7,7 @@ import type { MotionValue } from 'motion/react'
 import { useGoGoUIMessages } from '../i18n/messages-context.ts'
 import type { GoGoUIMessages } from '../i18n/messages.ts'
 import { useReduceMotion } from '../i18n/motion-context.ts'
+import { describedBy } from '../internal/field-props.ts'
 import { GoGoIcon } from '../internal/gogo-icon.tsx'
 import { blur, duration, ease, spring } from '../internal/motion.ts'
 import { MotionScope } from '../internal/motion-scope.tsx'
@@ -35,6 +36,16 @@ type NumberFieldProps = Omit<
 > & {
   /** The field's name for a screen reader when no label points at it. */
   'aria-label'?: string
+  /**
+   * Invalid: the field turns red and says so to a screen reader. Pass
+   * FieldShell's `aria-invalid` here.
+   */
+  'aria-invalid'?: boolean
+  /**
+   * The ids of its help and its error, read with the field. Pass
+   * FieldShell's `aria-describedby` here.
+   */
+  'aria-describedby'?: string
   /** Its height: sm 32 px, default 36 px, lg 44 px; 44 px on a phone. */
   size?: 'sm' | 'default' | 'lg'
   /** Words before the number. */
@@ -114,6 +125,8 @@ function NumberField({
   className,
   id,
   'aria-label': ariaLabel,
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedBy,
   size = 'default',
   prefix,
   suffix,
@@ -452,7 +465,11 @@ function NumberField({
                   )}
                   <NumberFieldPrimitive.Input
                     aria-label={ariaLabel}
-                    aria-describedby={outside !== 0 ? limitId : undefined}
+                    aria-invalid={ariaInvalid || undefined}
+                    aria-describedby={describedBy(
+                      ariaDescribedBy,
+                      outside !== 0 && limitId,
+                    )}
                     onChange={(event) => {
                       setDraft(event.currentTarget.value)
                       setEditing(true)

@@ -4,6 +4,7 @@ import { expect, userEvent, within } from 'storybook/test'
 
 import preview from '#.storybook/preview'
 
+import { FieldShell } from './field-shell.tsx'
 import { Label } from './label.tsx'
 import { NumberField, NumberFieldScrubArea } from './number-field.tsx'
 
@@ -117,6 +118,39 @@ export const Animations = meta.story({
           suffix={(count) => (count > 1 ? ' tables' : ' table')}
         />
       </div>
+    )
+  },
+})
+
+/**
+ * In a FieldShell, with its help and an error: the field turns red and a
+ * screen reader hears both lines with it.
+ */
+export const WithError = meta.story({
+  render: () => (
+    <FieldShell
+      id="nights"
+      label="Nuits"
+      description="De 1 à 14 nuits."
+      error="Choisissez au moins une nuit."
+    >
+      {(control) => (
+        <NumberField
+          id={control.id}
+          aria-invalid={control['aria-invalid']}
+          aria-describedby={control['aria-describedby']}
+          min={1}
+          max={14}
+          suffix={(count) => (count > 1 ? ' nuits' : ' nuit')}
+        />
+      )}
+    </FieldShell>
+  ),
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByRole('textbox', { name: 'Nuits' })
+    await expect(field).toHaveAttribute('aria-invalid', 'true')
+    await expect(field).toHaveAccessibleDescription(
+      'De 1 à 14 nuits. Choisissez au moins une nuit.',
     )
   },
 })

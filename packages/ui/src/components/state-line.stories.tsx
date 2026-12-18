@@ -76,3 +76,27 @@ export const PhoneMenu = meta.story({
     </StateLines>
   ),
 })
+
+/**
+ * Inside a list item that already holds it (each line folded in its own
+ * item, as a home screen's groups do): `element="div"`, so no list item
+ * sits inside another.
+ */
+export const InsideItem = meta.story({
+  render: () => (
+    <StateLines className="max-w-3xl">
+      <li>
+        <StateLine
+          element="div"
+          state="late"
+          tinted
+          title="Solde · Mariage Julie & Thomas"
+          amount="8 988 €"
+          actions={<Button variant="outline">Relancer</Button>}
+        >
+          <span className={lineStateText.late}>En retard depuis le 7 déc.</span>
+        </StateLine>
+      </li>
+    </StateLines>
+  ),
+})
