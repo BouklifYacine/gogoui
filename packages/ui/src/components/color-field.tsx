@@ -105,7 +105,9 @@ function ColorField({
         aria-labelledby={legendId}
         value={value}
         onValueChange={(next) => setValue(next as string)}
-        className="flex flex-wrap gap-2"
+        // Pulled left by the 4px around each tile: the first tile starts on
+        // the edge of the legend.
+        className="-ms-1 flex flex-wrap gap-2"
       >
         {options.map((color, index) => {
           const optionId = `${ids.id}-${index}`
@@ -114,13 +116,14 @@ function ColorField({
               key={color.value}
               htmlFor={optionId}
               title={color.label}
-              className="group flex size-11 cursor-pointer items-center justify-center rounded-xl has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+              className="group relative flex size-11 cursor-pointer items-center justify-center rounded-xl has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
             >
               <RadioGroupItem
                 id={optionId}
                 value={color.value}
                 onBlur={onBlur}
-                className="sr-only"
+                // Out of the flow: kept in the row, it squeezed the tile.
+                className="absolute sr-only"
               />
               <span
                 aria-hidden="true"

@@ -7,6 +7,7 @@ Every new prop is optional; without it a component renders as in 0.5.0.
 ### Fixes
 
 - d166260: FoldingSection shows its content at a desk again: folded, its panel is now `hidden="until-found"`, which Tailwind's reset leaves to `content-visibility` instead of an important `display: none` no utility could undo, and find-in-page opens it on a phone.
+- ColorField draws its tiles square and starts them on the edge of the legend: the hidden radio took room in the row and squeezed them.
 - d166260: CopyLinkField no longer announces a copy twice to screen readers: only its own status line reads the result.
 
 ### Forms
