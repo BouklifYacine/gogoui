@@ -15,7 +15,7 @@ import {
 
 const meta = preview.meta({
   title: 'Actions/ExpandingButtonGroup',
-  tags: ['beta', 'deprecated'],
+  tags: ['beta'],
   component: ExpandingButtonGroup,
   subcomponents: {
     ExpandingButtonGroupItem,

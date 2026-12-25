@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 import preview from '#.storybook/preview'
 
-import { MobileSettingsSection } from './mobile-settings-section.tsx'
-import { SettingDetail } from './setting-detail.tsx'
+import { Button } from './button.tsx'
+import { SettingsSection } from './settings-section.tsx'
 import { SettingDialog } from './setting-dialog.tsx'
 import { SettingDialogFooter } from './setting-dialog-footer.tsx'
 import { SettingRowSkeleton } from './setting-row-skeleton.tsx'
@@ -18,7 +18,6 @@ const meta = preview.meta({
   subcomponents: {
     SettingSwitchRow,
     SettingValueRow,
-    SettingDetail,
     SettingDialog,
     SettingDialogFooter,
   },
@@ -49,12 +48,17 @@ export const Basic = meta.story({
             onCheckedChange={setReminders}
           >
             {reminders && (
-              <SettingDetail
-                editLabel="le délai de la relance"
-                onEdit={() => setOpen(true)}
-              >
+              <p className="flex items-center gap-3 text-sm text-fg-muted">
                 Après 7 jours de silence
-              </SettingDetail>
+                <Button
+                  variant="link"
+                  size="sm"
+                  aria-label="Modifier le délai de la relance"
+                  onClick={() => setOpen(true)}
+                >
+                  Modifier
+                </Button>
+              </p>
             )}
           </SettingSwitchRow>
           <SettingValueRow
@@ -124,11 +128,8 @@ export const Loading = meta.story({
 export const FoldedOnPhone = meta.story({
   globals: { viewport: { value: 'phone' } },
   render: () => (
-    <MobileSettingsSection
-      title="Coordonnées"
-      summary="Domaine des Chênes, Lyon"
-    >
+    <SettingsSection title="Coordonnées" summary="Domaine des Chênes, Lyon">
       <p className="text-fg-muted">Les champs du lieu.</p>
-    </MobileSettingsSection>
+    </SettingsSection>
   ),
 })

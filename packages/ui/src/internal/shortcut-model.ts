@@ -20,52 +20,11 @@ export type ShortcutWords = {
 /** Without the messages' words, caps and names fall back to English. */
 const NO_WORDS: ShortcutWords = { caps: {}, spoken: {} }
 
-type KeyEvent = Pick<
-  KeyboardEvent,
-  'key' | 'code' | 'metaKey' | 'ctrlKey' | 'altKey' | 'shiftKey'
->
-
 const MODIFIER_ORDER = ['mod', 'ctrl', 'alt', 'shift', 'meta'] as const
 type Modifier = (typeof MODIFIER_ORDER)[number]
 const isModifier = (part: string): part is Modifier =>
   (MODIFIER_ORDER as readonly string[]).includes(part)
 
-const CODE_KEYS: Record<string, string> = {
-  Comma: ',',
-  Period: '.',
-  Slash: '/',
-  Semicolon: ';',
-  Quote: "'",
-  BracketLeft: '[',
-  BracketRight: ']',
-  Backslash: '\\',
-  Minus: '-',
-  Equal: '=',
-  Backquote: '`',
-  Space: 'space',
-  Enter: 'enter',
-  NumpadEnter: 'enter',
-  Escape: 'escape',
-  Backspace: 'backspace',
-  Delete: 'delete',
-  Tab: 'tab',
-  ArrowUp: 'up',
-  ArrowDown: 'down',
-  ArrowLeft: 'left',
-  ArrowRight: 'right',
-  Home: 'home',
-  End: 'end',
-  PageUp: 'pageup',
-  PageDown: 'pagedown',
-}
-const MODIFIER_KEYS: Record<string, string> = {
-  Meta: 'meta',
-  OS: 'meta',
-  Control: 'ctrl',
-  Alt: 'alt',
-  AltGraph: 'alt',
-  Shift: 'shift',
-}
 /** Keys drawn the same everywhere. */
 const SYMBOLS: Record<string, string> = {
   up: '↑',
@@ -80,33 +39,6 @@ const MAC_SYMBOLS: Record<string, string> = {
   delete: '⌦',
   tab: '⇥',
   escape: 'esc',
-}
-
-/** The physical key of an event (« k », « 1 », « enter », « shift »), or null for one that never makes a shortcut (Caps Lock). */
-export function keyId(event: Pick<KeyboardEvent, 'key' | 'code'>) {
-  const { code, key } = event
-  if (MODIFIER_KEYS[key]) {
-    return MODIFIER_KEYS[key]
-  }
-  if (/^Key[A-Z]$/.test(code)) {
-    return code.slice(3).toLowerCase()
-  }
-  if (/^Digit\d$/.test(code)) {
-    return code.slice(5)
-  }
-  if (/^Numpad\d$/.test(code)) {
-    return code.slice(6)
-  }
-  if (CODE_KEYS[code]) {
-    return CODE_KEYS[code]
-  }
-  if (/^F\d{1,2}$/.test(key)) {
-    return key.toLowerCase()
-  }
-  if (['CapsLock', 'Fn', 'Dead', 'Unidentified', 'Process'].includes(key)) {
-    return null
-  }
-  return key.length === 1 ? key.toLowerCase() : null
 }
 
 /** A shortcut's modifiers and its key. */
@@ -135,49 +67,6 @@ export function normalizeShortcut(shortcut: string, platform: Platform) {
   return [...MODIFIER_ORDER.filter((mod) => mods.has(mod)), key]
     .filter(Boolean)
     .join('+')
-}
-
-/** The modifiers held during an event, in the model's words. */
-export function heldModifiers(event: KeyEvent, platform: Platform) {
-  const mods: string[] = []
-  if (platform === 'mac' ? event.metaKey : event.ctrlKey) {
-    mods.push('mod')
-  }
-  if (platform === 'mac' && event.ctrlKey) {
-    mods.push('ctrl')
-  }
-  if (event.altKey) {
-    mods.push('alt')
-  }
-  if (event.shiftKey) {
-    mods.push('shift')
-  }
-  if (platform === 'other' && event.metaKey) {
-    mods.push('meta')
-  }
-  return mods
-}
-
-/** A keydown as a shortcut, or null while only modifiers are down. */
-export function shortcutFromEvent(event: KeyEvent, platform: Platform) {
-  const key = keyId(event)
-  if (!key || ['meta', 'ctrl', 'alt', 'shift'].includes(key)) {
-    return null
-  }
-  return normalizeShortcut(
-    [...heldModifiers(event, platform), key].join('+'),
-    platform,
-  )
-}
-
-/** True when a keydown is this shortcut: run what it is bound to. */
-export function matchesShortcut(
-  event: KeyEvent,
-  shortcut: string,
-  platform: Platform,
-) {
-  const pressed = shortcutFromEvent(event, platform)
-  return !!pressed && pressed === normalizeShortcut(shortcut, platform)
 }
 
 /** The caps of a shortcut in the platform's order: ⌃ ⌥ ⇧ ⌘ on a Mac, Ctrl Alt Shift Win elsewhere. */
@@ -246,21 +135,6 @@ export function shortcutTokens(
     tokens.push({ label, id: key, spoken: name(key, caps[key] ?? label) })
   }
   return tokens
-}
-
-/** « ⌘⇧K » on a Mac, « Ctrl+Maj+K » elsewhere, and its name read aloud. */
-export function formatShortcut(
-  shortcut: string,
-  platform: Platform,
-  words: ShortcutWords = NO_WORDS,
-) {
-  const tokens = shortcutTokens(shortcut, platform, words)
-  return {
-    text: tokens
-      .map((token) => token.label)
-      .join(platform === 'mac' ? '' : '+'),
-    spoken: tokens.map((token) => token.spoken).join(' '),
-  }
 }
 
 const subscribeNothing = () => () => undefined

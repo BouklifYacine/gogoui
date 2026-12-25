@@ -27,11 +27,11 @@ type GuideOfferProps = {
 /**
  * The card offering a page's guide, once, in the page.
  *
+ * **Use it for** the invitation; `GuidedTour` is the visit it starts.
+ *
  * **Key props**: `title` (what it teaches), `steps` (how many), `onStart`,
  * `onDecline` (« Non merci » removes it for good),
  * `labels` to change its words.
- *
- * @deprecated Specific to one product; build it from `Card` and `Button`. Removed in 0.4.0.
  *
  * @summary The card offering a page's guide.
  */
@@ -51,10 +51,9 @@ function GuideOffer({
       className="flex flex-col gap-3 rounded-lg border border-line bg-tray p-4 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex items-start gap-3">
-        <CompassIcon
-          aria-hidden="true"
-          className="mt-0.5 size-5 shrink-0 text-fg"
-        />
+        <span className="flex h-[1lh] shrink-0 items-center">
+          <CompassIcon aria-hidden="true" className="size-5 shrink-0 text-fg" />
+        </span>
         <div className="flex flex-col gap-1">
           <h2 id={titleId} className="font-medium text-fg">
             {messages.guideOffer(title)}
@@ -67,7 +66,7 @@ function GuideOffer({
           <CompassIcon aria-hidden="true" />
           {messages.guideStart}
         </Button>
-        <Button variant="ghost" onClick={onDecline}>
+        <Button variant="outline" onClick={onDecline}>
           {messages.guideDecline}
         </Button>
       </div>

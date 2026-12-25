@@ -106,7 +106,6 @@
     "react-dom": "^19.0.0",
     "react-dropzone": "^20.0.0",
     "react-joyride": "^3.0.0",
-    "react-resizable-panels": "^4.0.0",
     "recharts": "^3.8.0",
     "sonner": "^2.0.0",
     "tailwindcss": "^4.1.0"
@@ -152,9 +151,6 @@
       "optional": true
     },
     "react-joyride": {
-      "optional": true
-    },
-    "react-resizable-panels": {
       "optional": true
     },
     "recharts": {
@@ -204,7 +200,6 @@
     "react-dom": "^19.3.1",
     "react-dropzone": "^20.1.4",
     "react-joyride": "^3.2.0",
-    "react-resizable-panels": "^4.24.0",
     "recharts": "^3.8.0",
     "size-limit": "14.3.0",
     "sonner": "^2.0.8",

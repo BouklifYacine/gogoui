@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import preview from '#.storybook/preview'
 
-import { BillingPrice } from './billing-price.tsx'
 import { BillingToggle, BillingToggleItem } from './billing-toggle.tsx'
 
 const meta = preview.meta({
@@ -102,11 +101,12 @@ export const Animations = meta.story({
             Annuel
           </BillingToggleItem>
         </BillingToggle>
-        <BillingPrice
-          amount={yearly ? 47 : 59}
-          was={yearly ? 59 : undefined}
-          period={yearly ? '/ mois, facturé à l’année' : '/ mois'}
-        />
+        <p className="text-sm text-fg-muted">
+          <span className="text-3xl font-medium text-fg tabular-nums">
+            {yearly ? 47 : 59} €
+          </span>{' '}
+          {yearly ? '/ mois, facturé à l’année' : '/ mois'}
+        </p>
       </div>
     )
   },

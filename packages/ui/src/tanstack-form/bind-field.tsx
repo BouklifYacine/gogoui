@@ -26,7 +26,7 @@ type FromForm =
  * @summary Bind a field of your own to a TanStack form.
  */
 // A field's onValueChange may hand details after the value (PhoneField's
-// E.164 form, ShortcutField's replaced binding): the form keeps the value.
+// E.164 form): the form keeps the value.
 // oxlint-disable-next-line typescript/no-explicit-any
 type BindableProps = Omit<FieldValueProps<any>, 'onValueChange'> & {
   // oxlint-disable-next-line typescript/no-explicit-any

@@ -108,8 +108,6 @@ type ExpandingButtonGroupProps = {
  * **On a phone** (under 48rem): every action is 44 px, a thumb's target,
  * from the server's page on (CSS, `max-md:`); the same motion opens it.
  *
- * @deprecated Use `ButtonGroup` with `SimpleTooltip` labels. Removed in 0.4.0.
- *
  * @summary A bar of icon buttons where one shows its label.
  */
 function ExpandingButtonGroup({

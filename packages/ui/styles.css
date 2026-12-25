@@ -419,7 +419,7 @@
   animation: combobox-empty-in var(--motion-standard) var(--motion-ease-enter);
 }
 /*
- * A menu (DropdownMenu, its sub-menus, ContextMenu, Menubar), after Arc UI
+ * A menu (DropdownMenu, its sub-menus, ContextMenu), after Arc UI
  * (https://uiarc.dev, MIT): it grows from its trigger, a few px towards it
  * and from .97, the opacity quick and the movement on a spring that never
  * overshoots; its rows follow, one after another (35ms apart, four at most).

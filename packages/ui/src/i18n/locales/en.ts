@@ -196,7 +196,7 @@ export const en: GoGoUIMessages = {
   mentionNoMatch: (query) => `No one matches “${query}”`,
   readMore: 'Read more',
   showLess: 'Show less',
-  // HoldToConfirm, UserMenu, ShortcutRecorder (after Arc UI).
+  // HoldToConfirm, UserMenu, ShortcutKeys (after Arc UI).
   holdHint: (seconds) =>
     `Press and hold for ${seconds} s to confirm. With a keyboard, hold Space or Enter.`,
   accountMenu: (name) => `Account menu, ${name}`,
@@ -205,26 +205,6 @@ export const en: GoGoUIMessages = {
   presenceAvailable: 'Available',
   presenceBusy: 'Busy',
   presenceAway: 'Away',
-  shortcutPlaceholder: 'Record a shortcut',
-  shortcutPressKeys: 'Press keys',
-  shortcutRecording: 'Recording',
-  shortcutRecordingStarted:
-    'Recording. Press the new shortcut, or Escape to cancel.',
-  shortcutRecordingHint: 'Esc to cancel, Backspace to clear',
-  shortcutCanceled: 'Recording canceled',
-  shortcutSet: (keys) => `Shortcut set to ${keys}`,
-  shortcutCleared: 'Shortcut cleared',
-  shortcutNone: 'none',
-  shortcutNeedsModifier: (mac) =>
-    mac ? 'Include ⌘, ⌃ or ⌥' : 'Include Ctrl or Alt',
-  shortcutUsedBy: 'Already used by',
-  shortcutReservedFor: 'Reserved for',
-  shortcutConflict: (keys, reserved, label) =>
-    `${keys} is ${reserved ? 'reserved for' : 'used by'} ${label}. Use it anyway, or record another.`,
-  shortcutUseAnyway: 'Use anyway',
-  shortcutKeptPrevious: 'Kept the previous shortcut',
-  shortcutClear: 'Clear the shortcut',
-  shortcutReset: (keys) => `Reset to ${keys}`,
   shortcutCaps: {
     ctrl: 'Ctrl',
     alt: 'Alt',
@@ -274,20 +254,6 @@ export const en: GoGoUIMessages = {
     '=': 'Equals',
     '`': 'Backtick',
   },
-  shortcutReserved: {
-    'mod+w': 'Close tab',
-    'mod+t': 'New tab',
-    'mod+n': 'New window',
-    'mod+q': 'Quit',
-    'mod+l': 'Address bar',
-    'mod+r': 'Reload',
-    'mod+shift+t': 'Reopen tab',
-    'mod+c': 'Copy',
-    'mod+v': 'Paste',
-    'mod+x': 'Cut',
-    'mod+z': 'Undo',
-    'mod+a': 'Select all',
-  },
   // ChangelogFeed and ChangelogEntry.
   changelogTitle: 'What’s new',
   changelogNew: 'New',
@@ -302,7 +268,6 @@ export const en: GoGoUIMessages = {
       ? `Showing ${total} update${total === 1 ? '' : 's'}`
       : `Showing ${shown} of ${total} updates`,
   changelogMonths: 'Jump to month',
-  changelogJumpTo: (month) => `Jump to ${month}`,
   changelogList: 'Release notes',
   changelogNoUpdates: 'No updates',
   // BlogGrid and BlogCard.
@@ -322,11 +287,10 @@ export const en: GoGoUIMessages = {
   working: 'Working…',
   tryAgain: 'Try again',
   darkMode: 'Dark mode',
-  // BillingToggle, BillingPrice and Rating (after Arc UI).
+  // BillingToggle and Rating (after Arc UI).
   billingPeriod: 'Billing period',
   billingMonthly: 'Monthly',
   billingYearly: 'Yearly',
-  billingWasPrice: (price) => `instead of ${price}`,
   rating: 'Rating',
   ratingLevels: ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'],
   ratingNone: 'No rating',
@@ -336,9 +300,6 @@ export const en: GoGoUIMessages = {
   clearAll: 'Clear all',
   chipsMore: (count) => `+${count} more`,
   chipsLess: 'Show less',
-  // ResizableHandle (after Arc UI).
-  showPanel: (name) => (name ? `Show ${name}` : 'Show the panel'),
-  panelHidden: (name) => `${name ?? 'Panel'} hidden, press Enter to show it`,
   // SignaturePad and SignatureField (after Arc UI).
   signature: 'Signature',
   signaturePad: 'signature pad',
@@ -445,7 +406,7 @@ export const en: GoGoUIMessages = {
         : lengths[0]
     } digits expected`,
   phoneValid: (country) => `Valid number (${country})`,
-  // Sparkline, Gauge, BarChart, LineChart, DonutChart, ActivityHeatmap (after Arc UI).
+  // Sparkline, Gauge, BarChart, LineChart, DonutChart (after Arc UI).
   chartExplore: (label) => `${label}: explore the values`,
   chartReading: (label, value) => `${label}: ${value}`,
   chartPointOf: (index, total) => `Point ${index} of ${total}`,
@@ -477,70 +438,14 @@ export const en: GoGoUIMessages = {
     `${label}. Use the arrow keys to read each segment.`,
   chartSegment: 'Segment',
   chartShare: 'Share',
-  chartRange: (from, to) => `${from} to ${to}`,
   chartOrMore: (value) => `${value} or more`,
-  heatmapUnit: { one: 'activity', other: 'activities' },
-  heatmapLess: 'Less',
-  heatmapMore: 'More',
-  heatmapHighlight: (range) => `Highlight days with ${range}`,
-  heatmapLevels: 'Highlight days by level',
-  heatmapDays: (count, formatted) =>
-    `${formatted} ${count === 1 ? 'day' : 'days'}`,
-  heatmapDaysWith: (days, range) => `${days} with ${range}`,
-  heatmapLegend: (levels) => `Darker squares mean more. Levels: ${levels}.`,
-  // Streamgraph, BrushChart, Ridgeline, Treemap, WaffleChart, SlopeChart (after Arc UI).
-  streamgraphRole: 'stream graph',
-  brushRole: 'time series chart',
-  ridgelineRole: 'ridgeline chart',
-  treemapRole: 'treemap',
+  // WaffleChart (after Arc UI).
   waffleRole: 'waffle chart',
-  slopeRole: 'slope chart',
-  streamgraphKeys:
-    'Left and right arrows move through time, up and down change the series.',
-  brushKeys: 'Left and right arrows read each day. Double click shows all.',
-  ridgelineKeys:
-    'Up and down arrows choose a ridge, left and right move along the values.',
-  treemapKeys:
-    'Arrow keys move between tiles, Enter zooms in, Escape zooms out.',
   waffleKeys: (cells) =>
     `${cells} cells. Arrow keys move between cells, Page Up and Page Down between categories.`,
-  slopeKeys: (order) =>
-    `Up and down arrows move between items in ${order} order.`,
   chartCategories: (label) => `${label} categories`,
   chartCategory: 'Category',
   waffleCells: 'Cells',
-  brushWindow: (label) => `${label} window`,
-  brushWindowRole: 'date window',
-  brushWindowStart: 'Window start',
-  brushWindowEnd: 'Window end',
-  brushShowing: (range) => `Showing ${range}`,
-  brushAverage: (value) => `${value} seven-day average`,
-  brushVsWeek: (change) => `${change} vs a week earlier`,
-  brushDate: 'Date',
-  brushEvent: 'Event',
-  ridgelineMedian: 'Median',
-  ridgelineMiddle: 'Middle half',
-  ridgelineSpread: 'Range',
-  ridgelineAtOrBelow: (share, value) => `${share} at or below ${value}`,
-  ridgelineDescribe: (label, median, middle, spread, count) =>
-    `${label}: median ${median}, middle half ${middle}, range ${spread}, ${count} ${count === 1 ? 'value' : 'values'}`,
-  ridgelineSeries: 'Series',
-  ridgelineFirstQuartile: 'First quartile',
-  ridgelineThirdQuartile: 'Third quartile',
-  ridgelineLowest: 'Lowest',
-  ridgelineHighest: 'Highest',
-  ridgelineCount: 'Count',
-  treemapPath: (label) => `${label} path`,
-  treemapShareOf: (share, parent) => `${share} of ${parent}`,
-  treemapPathColumn: 'Path',
-  treemapShareColumn: 'Share of parent',
-  slopeRankSame: 'same rank',
-  slopeRankUp: (places, rank) => `up ${places} to rank ${rank}`,
-  slopeRankDown: (places, rank) => `down ${places} to rank ${rank}`,
-  slopeRankMove: (from, to) => `${from} to ${to}`,
-  slopeItem: 'Item',
-  slopeChange: 'Change',
-  slopeRank: 'Rank',
   sortWay: 'Order',
   sortColumn: 'Column',
   sortAscending: 'Ascending',

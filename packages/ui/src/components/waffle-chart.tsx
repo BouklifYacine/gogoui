@@ -134,8 +134,8 @@ function reassign(previous: Cell[], data: WaffleCategory[], counts: number[]) {
  *
  * **Use it for** one total split in a few parts (the year's dates by
  * status, the requests by origin). **Not for** a change over time
- * (`Streamgraph`, `BrushChart`), many small parts (`Treemap`), or exact
- * comparisons (a bar chart in `Chart`).
+ * (`LineChart`), or exact comparisons
+ * (a bar chart in `Chart`).
  *
  * **Where**: a dashboard card or a report, beside the figure it explains.
  *

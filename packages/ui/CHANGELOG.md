@@ -2,12 +2,33 @@
 
 ## 0.6.0
 
-Every new prop is optional; without it a component renders as in 0.5.0.
+19 components are gone: read « Removed » before updating. Every new prop is optional.
+
+### Removed
+
+- ActivityHeatmap, Treemap, Streamgraph, Ridgeline, SlopeChart and BrushChart: use `LineChart`, `BarChart`, `DonutChart` or `WaffleChart`.
+- Heading: use `PageHeading` or `TitledSection`.
+- Text, Stack and AspectRatio: use the `text-*`, `flex` and `aspect-*` classes.
+- FoldingSection: use `Collapsible`.
+- MobileSettingsSection: use `SettingsSection`.
+- Menubar: use `DropdownMenu`.
+- TextMorph: use `RollingLine`.
+- BillingPrice, SettingDetail, Resizable, ShortcutRecorder and ShortcutField have no replacement. `react-resizable-panels` is no longer a peer dependency.
+
+### No longer deprecated
+
+- ColorPicker, ColorPickerField, ExpandingButtonGroup, GuideOffer, InputWithIcon, MentionInput and MentionField stay in the library.
+
+### Changelog
+
+- ChangelogFeed names the month in sight on one button that opens the list of every month, instead of a row of months.
+- ChangelogEntry takes `continued`, so a release's day and version are drawn once.
 
 ### Fixes
 
-- d166260: FoldingSection shows its content at a desk again: folded, its panel is now `hidden="until-found"`, which Tailwind's reset leaves to `content-visibility` instead of an important `display: none` no utility could undo, and find-in-page opens it on a phone.
 - ColorField draws its tiles square and starts them on the edge of the legend: the hidden radio took room in the row and squeezed them.
+- BarChart no longer cuts its average's label.
+- GuideOffer's « Non merci » is outlined, and its icon sits on the first line.
 - d166260: CopyLinkField no longer announces a copy twice to screen readers: only its own status line reads the result.
 
 ### Forms
@@ -30,9 +51,8 @@ Every new prop is optional; without it a component renders as in 0.5.0.
 - e187743: WeekStrip takes `dayLabel`, the words a screen reader reads for each day (such as its number of items) instead of the fixed « avec des dates ».
 - e187743: ExpandingSearch takes `compact`: below a wide screen the closed pill shows its glass alone, so a crowded toolbar keeps one line on a laptop.
 
-### Prices and blog
+### Blog
 
-- e187743: BillingPrice takes `size="lg"` for a highlighted plan's larger price.
 - 747c67c: BlogCard takes a `headingLevel` and a responsive cover (`srcSet`, `sizes`, `loading`, `fetchPriority`), for right-sized images and a correct heading outline.
 
 ## 0.5.0

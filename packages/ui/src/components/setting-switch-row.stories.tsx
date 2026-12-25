@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import preview from '#.storybook/preview'
 
-import { SettingDetail } from './setting-detail.tsx'
 import { SettingSwitchRow } from './setting-switch-row.tsx'
 import { SettingsList } from './settings-list.tsx'
 
@@ -38,8 +37,7 @@ export const Basic = meta.story({
 })
 
 /**
- * On, with its details and their « Modifier » (`SettingDetail`) under the
- * sentence.
+ * On, with its details under the sentence.
  */
 export const WithDetails = meta.story({
   render: function Render() {
@@ -52,11 +50,7 @@ export const WithDetails = meta.story({
         checked={checked}
         onCheckedChange={setChecked}
       >
-        {checked && (
-          <SettingDetail editLabel="le délai du rappel" onEdit={() => {}}>
-            2 jours avant
-          </SettingDetail>
-        )}
+        {checked && <p className="text-sm text-fg-muted">2 jours avant</p>}
       </SettingSwitchRow>
     )
   },

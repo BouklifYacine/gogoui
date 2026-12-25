@@ -25,7 +25,7 @@ type Wheel = {
  * reaches past the line and fades at the edges, so a figure fades out
  * rather than being cut. A new column opens in width.
  *
- * Shared by RollingNumber and every figure that rolls (BillingPrice, a
+ * Shared by RollingNumber and every figure that rolls (a
  * slider's bubble).
  *
  * @summary Internal: one rolling digit of RollingNumber.

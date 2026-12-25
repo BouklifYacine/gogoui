@@ -1,4 +1,4 @@
-// The key caps of ShortcutKeys and ShortcutRecorder: Kbd at two sizes, lit
+// The key caps of ShortcutKeys: Kbd at two sizes, lit
 // in a colour while held. Every class is written out in full, so Tailwind
 // finds them.
 import type { Color } from './colors.ts'

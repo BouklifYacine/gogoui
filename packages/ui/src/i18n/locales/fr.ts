@@ -201,7 +201,7 @@ export const fr: GoGoUIMessages = {
   mentionNoMatch: (query) => `Aucune personne ne correspond à « ${query} »`,
   readMore: 'Lire la suite',
   showLess: 'Réduire',
-  // HoldToConfirm, UserMenu, ShortcutRecorder (after Arc UI).
+  // HoldToConfirm, UserMenu, ShortcutKeys (after Arc UI).
   holdHint: (seconds) =>
     `Maintenez le bouton appuyé ${seconds} s pour confirmer. Au clavier, maintenez Espace ou Entrée.`,
   accountMenu: (name) => `Menu du compte, ${name}`,
@@ -210,26 +210,6 @@ export const fr: GoGoUIMessages = {
   presenceAvailable: 'Disponible',
   presenceBusy: 'Occupé',
   presenceAway: 'Absent',
-  shortcutPlaceholder: 'Enregistrer un raccourci',
-  shortcutPressKeys: 'Appuyez sur les touches',
-  shortcutRecording: 'Enregistrement',
-  shortcutRecordingStarted:
-    'Enregistrement. Appuyez sur le nouveau raccourci, ou sur Échap pour annuler.',
-  shortcutRecordingHint: 'Échap pour annuler, Retour arrière pour effacer',
-  shortcutCanceled: 'Enregistrement annulé',
-  shortcutSet: (keys) => `Raccourci : ${keys}`,
-  shortcutCleared: 'Raccourci effacé',
-  shortcutNone: 'aucun',
-  shortcutNeedsModifier: (mac) =>
-    mac ? 'Ajoutez ⌘, ⌃ ou ⌥' : 'Ajoutez Ctrl ou Alt',
-  shortcutUsedBy: 'Déjà utilisé par',
-  shortcutReservedFor: 'Réservé à',
-  shortcutConflict: (keys, reserved, label) =>
-    `${keys} est ${reserved ? 'réservé à' : 'déjà utilisé par'} ${label}. Utilisez-le quand même, ou enregistrez-en un autre.`,
-  shortcutUseAnyway: 'Utiliser quand même',
-  shortcutKeptPrevious: 'Raccourci précédent conservé',
-  shortcutClear: 'Effacer le raccourci',
-  shortcutReset: (keys) => `Revenir à ${keys}`,
   shortcutCaps: {
     ctrl: 'Ctrl',
     alt: 'Alt',
@@ -279,20 +259,6 @@ export const fr: GoGoUIMessages = {
     '=': 'Égal',
     '`': 'Accent grave',
   },
-  shortcutReserved: {
-    'mod+w': 'Fermer l’onglet',
-    'mod+t': 'Nouvel onglet',
-    'mod+n': 'Nouvelle fenêtre',
-    'mod+q': 'Quitter',
-    'mod+l': 'Barre d’adresse',
-    'mod+r': 'Recharger',
-    'mod+shift+t': 'Rouvrir l’onglet',
-    'mod+c': 'Copier',
-    'mod+v': 'Coller',
-    'mod+x': 'Couper',
-    'mod+z': 'Annuler',
-    'mod+a': 'Tout sélectionner',
-  },
   // ChangelogFeed and ChangelogEntry.
   changelogTitle: 'Nouveautés',
   changelogNew: 'Nouveau',
@@ -308,7 +274,6 @@ export const fr: GoGoUIMessages = {
       ? `${total} mise${total > 1 ? 's' : ''} à jour affichée${total > 1 ? 's' : ''}`
       : `${shown} sur ${total} mises à jour affichées`,
   changelogMonths: 'Aller au mois',
-  changelogJumpTo: (month) => `Aller à ${month}`,
   changelogList: 'Notes de version',
   changelogNoUpdates: 'Aucune mise à jour',
   // BlogGrid and BlogCard.
@@ -328,11 +293,10 @@ export const fr: GoGoUIMessages = {
   working: 'En cours…',
   tryAgain: 'Réessayer',
   darkMode: 'Mode sombre',
-  // BillingToggle, BillingPrice and Rating (after Arc UI).
+  // BillingToggle and Rating (after Arc UI).
   billingPeriod: 'Période de facturation',
   billingMonthly: 'Mensuel',
   billingYearly: 'Annuel',
-  billingWasPrice: (price) => `au lieu de ${price}`,
   rating: 'Note',
   ratingLevels: ['Mauvais', 'Passable', 'Bien', 'Très bien', 'Excellent'],
   ratingNone: 'Pas de note',
@@ -342,9 +306,6 @@ export const fr: GoGoUIMessages = {
   clearAll: 'Tout effacer',
   chipsMore: (count) => `+${count} de plus`,
   chipsLess: 'Voir moins',
-  // ResizableHandle (after Arc UI).
-  showPanel: (name) => (name ? `Afficher ${name}` : 'Afficher le volet'),
-  panelHidden: (name) => `${name ?? 'Volet'} masqué, Entrée pour l’afficher`,
   // SignaturePad and SignatureField (after Arc UI).
   signature: 'Signature',
   signaturePad: 'zone de signature',
@@ -457,7 +418,7 @@ export const fr: GoGoUIMessages = {
         : lengths[0]
     } chiffres attendus`,
   phoneValid: (country) => `Numéro valide (${country})`,
-  // Sparkline, Gauge, BarChart, LineChart, DonutChart, ActivityHeatmap (after Arc UI).
+  // Sparkline, Gauge, BarChart, LineChart, DonutChart (after Arc UI).
   chartExplore: (label) => `${label} : parcourir les valeurs`,
   chartReading: (label, value) => `${label} : ${value}`,
   chartPointOf: (index, total) => `Point ${index} sur ${total}`,
@@ -489,74 +450,14 @@ export const fr: GoGoUIMessages = {
   chartRingHint: (label) => `${label}. Lisez chaque part avec les flèches.`,
   chartSegment: 'Part',
   chartShare: 'Pourcentage',
-  chartRange: (from, to) => `${from} à ${to}`,
   chartOrMore: (value) => `${value} ou plus`,
-  heatmapUnit: { one: 'activité', other: 'activités' },
-  heatmapLess: 'Moins',
-  heatmapMore: 'Plus',
-  heatmapHighlight: (range) => `Mettre en avant les jours avec ${range}`,
-  heatmapLevels: 'Mettre en avant les jours par niveau',
-  heatmapDays: (count, formatted) => `${formatted} jour${count > 1 ? 's' : ''}`,
-  heatmapDaysWith: (days, range) => `${days} avec ${range}`,
-  heatmapLegend: (levels) =>
-    `Plus la case est foncée, plus le nombre est élevé. Niveaux : ${levels}.`,
-  // Streamgraph, BrushChart, Ridgeline, Treemap, WaffleChart, SlopeChart (after Arc UI).
-  streamgraphRole: 'graphique en flux',
-  brushRole: 'graphique chronologique',
-  ridgelineRole: 'graphique en crêtes',
-  treemapRole: 'carte proportionnelle',
+  // WaffleChart (after Arc UI).
   waffleRole: 'graphique en gaufre',
-  slopeRole: 'graphique de pente',
-  streamgraphKeys:
-    'Flèches gauche et droite : se déplacer dans le temps. Haut et bas : changer de série.',
-  brushKeys:
-    'Flèches gauche et droite : lire chaque jour. Double-clic : tout afficher.',
-  ridgelineKeys:
-    'Flèches haut et bas : choisir une crête. Gauche et droite : parcourir les valeurs.',
-  treemapKeys:
-    "Flèches : aller d'une tuile à l'autre. Entrée : zoomer. Échap : revenir.",
   waffleKeys: (cells) =>
     `${cells} cases. Flèches : aller d'une case à l'autre. Page précédente et Page suivante : changer de catégorie.`,
-  slopeKeys: (order) =>
-    `Flèches haut et bas : aller d'un élément à l'autre, dans l'ordre de ${order}.`,
   chartCategories: (label) => `Catégories de « ${label} »`,
   chartCategory: 'Catégorie',
   waffleCells: 'Cases',
-  brushWindow: (label) => `Fenêtre de « ${label} »`,
-  brushWindowRole: 'fenêtre de dates',
-  brushWindowStart: 'Début de la fenêtre',
-  brushWindowEnd: 'Fin de la fenêtre',
-  brushShowing: (range) => `Affiché : ${range}`,
-  brushAverage: (value) => `${value} en moyenne sur 7 jours`,
-  brushVsWeek: (change) => `${change} par rapport à la semaine précédente`,
-  brushDate: 'Date',
-  brushEvent: 'Événement',
-  ridgelineMedian: 'Médiane',
-  ridgelineMiddle: 'Moitié centrale',
-  ridgelineSpread: 'Étendue',
-  ridgelineAtOrBelow: (share, value) => `${share} à ${value} ou moins`,
-  ridgelineDescribe: (label, median, middle, spread, count) =>
-    `${label} : médiane ${median}, moitié centrale de ${middle}, étendue de ${spread}, ${count} valeur${count > 1 ? 's' : ''}`,
-  ridgelineSeries: 'Série',
-  ridgelineFirstQuartile: 'Premier quartile',
-  ridgelineThirdQuartile: 'Troisième quartile',
-  ridgelineLowest: 'Minimum',
-  ridgelineHighest: 'Maximum',
-  ridgelineCount: 'Nombre de valeurs',
-  treemapPath: (label) => `Chemin dans « ${label} »`,
-  treemapShareOf: (share, parent) => `${share} de ${parent}`,
-  treemapPathColumn: 'Chemin',
-  treemapShareColumn: 'Part du parent',
-  slopeRankSame: 'même rang',
-  slopeRankUp: (places, rank) =>
-    `gagne ${places} place${places > 1 ? 's' : ''}, ${rank === 1 ? '1er' : `${rank}e`}`,
-  slopeRankDown: (places, rank) =>
-    `perd ${places} place${places > 1 ? 's' : ''}, ${rank}e`,
-  slopeRankMove: (from, to) =>
-    `${from === 1 ? '1er' : `${from}e`} → ${to === 1 ? '1er' : `${to}e`}`,
-  slopeItem: 'Élément',
-  slopeChange: 'Évolution',
-  slopeRank: 'Rang',
   sortWay: 'Sens du tri',
   sortColumn: 'Colonne',
   sortAscending: 'Croissant',

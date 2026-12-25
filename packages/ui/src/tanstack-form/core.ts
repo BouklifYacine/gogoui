@@ -1,7 +1,7 @@
 /**
  * TanStack Form's binding without GoGoUI's fields: `bindField`, the
  * contexts and the form's own parts. The `@gogoui/ui/tanstack-form` entry
- * binds all 22 fields up front, so an app importing it loads PhoneField,
+ * binds all 21 fields up front, so an app importing it loads PhoneField,
  * SignatureField… even unused. With this one, an app binds only its own:
  *
  *   import { TextField } from '@gogoui/ui/text-field'

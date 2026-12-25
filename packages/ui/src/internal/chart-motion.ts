@@ -19,9 +19,6 @@ export function physicalSpring(visualDuration: number, restDelta = 0.0005) {
   }
 }
 
-/** A chart drawing itself the first time it is seen. */
-export const chartReveal = physicalSpring(0.9)
-
 /** New data, a hidden series, a zoom: the shapes on screen morph to the new ones. */
 export const chartMorph = physicalSpring(0.3)
 

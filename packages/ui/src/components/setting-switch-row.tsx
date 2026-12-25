@@ -26,7 +26,7 @@ type SettingSwitchRowProps = {
  * dimanche ».
  *
  * **States**: off, on, saving (spinner), refused (`error` under it, the
- * switch back), with details shown when on (children, `SettingDetail`).
+ * switch back), with details shown when on (children).
  *
  * **Key props**: `title`, `description`, `checked` + `onCheckedChange`,
  * `saving`, `error`, children.

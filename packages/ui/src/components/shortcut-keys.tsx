@@ -34,8 +34,7 @@ type ShortcutKeysProps = {
  * Mac, Ctrl Maj K elsewhere.
  *
  * **Use it for** a shortcut in help, a settings list or a menu's footer.
- * **Not for** one key in a sentence (`Kbd`), or changing a shortcut
- * (`ShortcutRecorder`).
+ * **Not for** one key in a sentence (`Kbd`).
  *
  * **States**: at rest; caps held (`pressed`) sink and light up.
  *

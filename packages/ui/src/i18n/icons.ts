@@ -79,7 +79,7 @@ export type GoGoUIIcons = {
   success: GoGoUIIcon
   warning: GoGoUIIcon
   danger: GoGoUIIcon
-  // UserMenu and ShortcutRecorder (after Arc UI).
+  // UserMenu (after Arc UI).
   /** The account menu's way out. */
   signOut: GoGoUIIcon
   /** The themes: light, dark, the device's. */
@@ -142,7 +142,7 @@ export const defaultIcons: GoGoUIIcons = {
   success: CheckCircleIcon,
   warning: WarningIcon,
   danger: WarningCircleIcon,
-  // UserMenu and ShortcutRecorder (after Arc UI).
+  // UserMenu (after Arc UI).
   signOut: SignOutIcon,
   themeLight: SunIcon,
   themeDark: MoonIcon,

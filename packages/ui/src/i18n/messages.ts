@@ -313,7 +313,7 @@ export type GoGoUIMessages = {
   /** The button of a text cut short. */
   readMore: string
   showLess: string
-  // HoldToConfirm, UserMenu, ShortcutRecorder (after Arc UI).
+  // HoldToConfirm, UserMenu, ShortcutKeys (after Arc UI).
   /** Under a hold-to-confirm button, for a screen reader. */
   holdHint: (seconds: string) => string
   /** The account menu's button, for a screen reader. */
@@ -326,44 +326,10 @@ export type GoGoUIMessages = {
   presenceAvailable: string
   presenceBusy: string
   presenceAway: string
-  /** A shortcut recorder with no shortcut. */
-  shortcutPlaceholder: string
-  /** While it listens, before any key. */
-  shortcutPressKeys: string
-  /** Its state while it listens, for a screen reader. */
-  shortcutRecording: string
-  /** Read when it starts listening. */
-  shortcutRecordingStarted: string
-  /** Under it while it listens. */
-  shortcutRecordingHint: string
-  /** Read when Escape stops it. */
-  shortcutCanceled: string
-  /** Read once a shortcut is kept. */
-  shortcutSet: (keys: string) => string
-  shortcutCleared: string
-  /** No shortcut, read aloud. */
-  shortcutNone: string
-  /** A shortcut without ⌘, Ctrl or Alt. */
-  shortcutNeedsModifier: (mac: boolean) => string
-  /** Before the action that already has the shortcut. */
-  shortcutUsedBy: string
-  /** Before what the browser keeps the shortcut for. */
-  shortcutReservedFor: string
-  /** Read when the shortcut is taken. */
-  shortcutConflict: (keys: string, reserved: boolean, label: string) => string
-  shortcutUseAnyway: string
-  /** Read when the taken shortcut is refused. */
-  shortcutKeptPrevious: string
-  /** The × that empties a shortcut. */
-  shortcutClear: string
-  /** The arrow that brings the default back. */
-  shortcutReset: (keys: string) => string
   /** Key caps by key id (« enter », « shift »…); missing ones are drawn as typed. */
   shortcutCaps: Readonly<Record<string, string>>
   /** Keys' names read aloud, by key id (« command », « up »…). */
   shortcutSpoken: Readonly<Record<string, string>>
-  /** What the browser keeps a shortcut for, by shortcut (« mod+w »). */
-  shortcutReserved: Readonly<Record<string, string>>
   // ChangelogFeed and ChangelogEntry (after Arc UI).
   /** The feed's default title. */
   changelogTitle: string
@@ -383,8 +349,6 @@ export type GoGoUIMessages = {
   changelogShowing: (shown: number, total: number) => string
   /** The month bar's name. */
   changelogMonths: string
-  /** A month's button. */
-  changelogJumpTo: (month: string) => string
   /** The scrolling list's name. */
   changelogList: string
   /** The month bar when the filter hides everything. */
@@ -419,14 +383,12 @@ export type GoGoUIMessages = {
   tryAgain: string
   /** The one-button theme switch, pressed in dark mode. */
   darkMode: string
-  // BillingToggle, BillingPrice and Rating (after Arc UI).
+  // BillingToggle and Rating (after Arc UI).
   /** A billing toggle's name, for a screen reader. */
   billingPeriod: string
   /** A billing toggle's two periods. */
   billingMonthly: string
   billingYearly: string
-  /** Read before a struck-out former price. */
-  billingWasPrice: (price: string) => string
   /** A rating's name when none is given. */
   rating: string
   /** One word per star, for five stars: from the worst to the best. */
@@ -444,11 +406,6 @@ export type GoGoUIMessages = {
   chipsMore: (count: number) => string
   /** The same chip once they show, to fold them back. */
   chipsLess: string
-  // ResizableHandle (after Arc UI).
-  /** A folded panel's tab on its line: « Afficher Dossiers ». */
-  showPanel: (name?: string) => string
-  /** Read on the line of a folded panel. */
-  panelHidden: (name?: string) => string
   // SignaturePad and SignatureField (after Arc UI).
   /** A signature's name when none is given. */
   signature: string
@@ -591,7 +548,7 @@ export type GoGoUIMessages = {
   phoneDigits: (country: string, lengths: number[]) => string
   /** Read once a number has its length. */
   phoneValid: (country: string) => string
-  // Sparkline, Gauge, BarChart, LineChart, DonutChart, ActivityHeatmap (after Arc UI).
+  // Sparkline, Gauge, BarChart, LineChart, DonutChart (after Arc UI).
   /** A chart's explorer (a slider), for a screen reader. */
   chartExplore: (label: string) => string
   /** A name and its reading: « Mars : 18 400 € ». */
@@ -643,85 +600,16 @@ export type GoGoUIMessages = {
   /** A donut table's columns. */
   chartSegment: string
   chartShare: string
-  /** A level of a scale: from–to, and the last one's « or more ». */
-  chartRange: (from: string, to: string) => string
   chartOrMore: (value: string) => string
-  /** An ActivityHeatmap's default unit, one and several. */
-  heatmapUnit: { one: string; other: string }
-  /** The two ends of a heatmap's scale. */
-  heatmapLess: string
-  heatmapMore: string
   /** A scale button, and the buttons' group. */
-  heatmapHighlight: (range: string) => string
-  heatmapLevels: string
   /** How many days sit at the highlighted level. */
-  heatmapDays: (count: number, formatted: string) => string
-  heatmapDaysWith: (days: string, range: string) => string
-  /** How a heatmap reads, for a screen reader. */
-  heatmapLegend: (levels: string) => string
-  // Streamgraph, BrushChart, Ridgeline, Treemap, WaffleChart, SlopeChart (after Arc UI).
-  /** Each chart's kind, for a screen reader (aria-roledescription). */
-  streamgraphRole: string
-  brushRole: string
-  ridgelineRole: string
-  treemapRole: string
+  // WaffleChart (after Arc UI).
   waffleRole: string
-  slopeRole: string
-  /** How to explore each chart with the keyboard. */
-  streamgraphKeys: string
-  brushKeys: string
-  ridgelineKeys: string
-  treemapKeys: string
   waffleKeys: (cells: number) => string
-  slopeKeys: (order: string) => string
   /** A waffle chart's legend, and its table's columns. */
   chartCategories: (label: string) => string
   chartCategory: string
   waffleCells: string
-  /** A brush chart's window: its slider, its edges, and what it shows. */
-  brushWindow: (label: string) => string
-  brushWindowRole: string
-  brushWindowStart: string
-  brushWindowEnd: string
-  brushShowing: (range: string) => string
-  /** A brush chart's tooltip: the week's average, the change from a week before. */
-  brushAverage: (value: string) => string
-  brushVsWeek: (change: string) => string
-  /** A brush chart table's columns. */
-  brushDate: string
-  brushEvent: string
-  /** A ridge's figures, and the share at or below a value. */
-  ridgelineMedian: string
-  ridgelineMiddle: string
-  ridgelineSpread: string
-  ridgelineAtOrBelow: (share: string, value: string) => string
-  ridgelineDescribe: (
-    label: string,
-    median: string,
-    middle: string,
-    spread: string,
-    count: number,
-  ) => string
-  /** A ridgeline table's columns. */
-  ridgelineSeries: string
-  ridgelineFirstQuartile: string
-  ridgelineThirdQuartile: string
-  ridgelineLowest: string
-  ridgelineHighest: string
-  ridgelineCount: string
-  /** A treemap's breadcrumb, a tile's share of its parent, its table's columns. */
-  treemapPath: (label: string) => string
-  treemapShareOf: (share: string, parent: string) => string
-  treemapPathColumn: string
-  treemapShareColumn: string
-  /** A slope chart's rank change, and its table's columns. */
-  slopeRankSame: string
-  slopeRankUp: (places: number, rank: number) => string
-  slopeRankDown: (places: number, rank: number) => string
-  slopeRankMove: (from: number, to: number) => string
-  slopeItem: string
-  slopeChange: string
-  slopeRank: string
   /** SortChip: the way, apart from the column, in the column's words. */
   sortWay: string
   sortColumn: string

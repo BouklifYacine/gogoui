@@ -4,7 +4,6 @@ import preview from '#.storybook/preview'
 
 import { GoGoUIProvider } from '../i18n/gogoui-provider.tsx'
 
-import { AspectRatio } from './aspect-ratio.tsx'
 import {
   Carousel,
   CarouselContent,
@@ -43,11 +42,9 @@ export const Basic = meta.story({
       <CarouselContent>
         {rooms.map((room) => (
           <CarouselItem key={room}>
-            <AspectRatio ratio={4 / 3} className="rounded-2xl">
-              <div className="flex items-center justify-center bg-tray text-sm font-medium text-fg-muted">
-                {room}
-              </div>
-            </AspectRatio>
+            <div className="flex aspect-4/3 rounded-2xl items-center justify-center bg-tray text-sm font-medium text-fg-muted">
+              {room}
+            </div>
           </CarouselItem>
         ))}
       </CarouselContent>
@@ -90,11 +87,9 @@ export const ReducedMotion = meta.story({
         <CarouselContent>
           {rooms.map((room) => (
             <CarouselItem key={room}>
-              <AspectRatio ratio={4 / 3} className="rounded-2xl">
-                <div className="flex items-center justify-center bg-tray text-sm font-medium text-fg-muted">
-                  {room}
-                </div>
-              </AspectRatio>
+              <div className="flex aspect-4/3 rounded-2xl items-center justify-center bg-tray text-sm font-medium text-fg-muted">
+                {room}
+              </div>
             </CarouselItem>
           ))}
         </CarouselContent>

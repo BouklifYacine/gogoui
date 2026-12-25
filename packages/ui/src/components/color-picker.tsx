@@ -38,10 +38,10 @@ import { GoGoIcon } from '../internal/gogo-icon.tsx'
 import { blur, duration, ease, spring } from '../internal/motion.ts'
 import { MotionScope } from '../internal/motion-scope.tsx'
 import { SpringNumber } from '../internal/spring-number.tsx'
+import { TextMorph } from '../internal/text-morph.tsx'
 import { useColorPad } from '../internal/use-color-pad.ts'
 import { useControllableState } from '../internal/use-controllable-state.ts'
 import { cn } from '../lib/cn.ts'
-import { TextMorph } from './text-morph.tsx'
 
 type ColorPickerProps = {
   /**
@@ -134,8 +134,6 @@ type EyeDropperConstructor = new () => { open: () => Promise<EyeDropperResult> }
  * values in words; Escape closes and gives the focus back to the button;
  * saved colours move with Alt + arrows and leave with Delete; the contrast
  * is read in a sentence; the eyedropper is never the only way.
- *
- * @deprecated Use `ColorField`: a few chosen colours keep a product consistent. Removed in 0.4.0.
  *
  * @summary A free colour in a panel that grows out of its swatch.
  */

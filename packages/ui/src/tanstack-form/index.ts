@@ -18,7 +18,6 @@ import { MentionField as MentionFieldBase } from '../components/mention-field.ts
 import { MultiSelectField as MultiSelectFieldBase } from '../components/multi-select-field.tsx'
 import { PhoneField as PhoneFieldBase } from '../components/phone-field.tsx'
 import { RatingField as RatingFieldBase } from '../components/rating-field.tsx'
-import { ShortcutField as ShortcutFieldBase } from '../components/shortcut-field.tsx'
 import { SignatureField as SignatureFieldBase } from '../components/signature-field.tsx'
 import { TagField as TagFieldBase } from '../components/tag-field.tsx'
 import {
@@ -52,7 +51,6 @@ export const fieldComponents = {
   MultiSelectField: bindField(MultiSelectFieldBase),
   PhoneField: bindField(PhoneFieldBase),
   RatingField: bindField(RatingFieldBase),
-  ShortcutField: bindField(ShortcutFieldBase),
   SignatureField: bindField(SignatureFieldBase),
   TagField: bindField(TagFieldBase),
 }

@@ -5,8 +5,8 @@ import { AnimatePresence, animate, m } from 'motion/react'
 import type { AnimationPlaybackControls } from 'motion/react'
 
 import { useReduceMotion } from '../i18n/motion-context.ts'
-import { blur, duration, ease, spring, stagger } from '../internal/motion.ts'
-import { MotionScope } from '../internal/motion-scope.tsx'
+import { blur, duration, ease, spring, stagger } from './motion.ts'
+import { MotionScope } from './motion-scope.tsx'
 import { cn } from '../lib/cn.ts'
 
 type TextMorphProps = Omit<useRender.ComponentProps<'span'>, 'children'> & {
@@ -48,8 +48,6 @@ function toGlyphs(text: string) {
  * **Accessibility**: the whole text is read once (`sr-only`), the moving
  * letters are hidden from screen readers; with reduced motion the words
  * swap in place.
- *
- * @deprecated Use `RollingLine`, which does the same change of words. Removed in 0.4.0.
  *
  * @summary A label that morphs into the next one, letter by letter.
  */

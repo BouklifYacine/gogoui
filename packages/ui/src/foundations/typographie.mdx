@@ -97,12 +97,8 @@ et `--type-base-leading` dans `tokens.css`.
 
 ## Les composants
 
-- `Heading` : un titre dont le niveau (`level`, de 1 à 4, pour le plan de la
-  page) et la taille (`size`, de `base` à `3xl`, pour l'œil) se choisissent
-  séparément. Un seul `level={1}` par page, jamais un niveau sauté pour
-  avoir plus petit.
-- `Text` : le texte courant, avec `size` (`xs` à `lg`), `tone` (`default`,
-  `muted`, `subtle`) et `weight`.
+- `PageHeading` : le titre d'une page ; `TitledSection` : celui d'une section.
+- Le texte courant : les classes `text-xs` à `text-lg`, en 400 ou 500.
 - Les couleurs du texte : `text-fg`, `text-fg-muted` (le texte secondaire),
   `text-fg-subtle` (les indications, les icônes), toutes lisibles à 4,5:1
   au moins (voir **Fondations/Couleurs**).

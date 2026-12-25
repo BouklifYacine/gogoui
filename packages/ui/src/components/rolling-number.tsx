@@ -34,7 +34,7 @@ type RollingNumberProps = {
  * **States**: rising (wheels turn up), falling (they turn down), a new
  * column opening on the left (999 → 1 000), first view (`animateOnView`).
  *
- * **Compose**: inside a `StatCard`, a heading or a `BillingPrice`.
+ * **Compose**: inside a `StatCard`, a heading or a plan's price.
  *
  * **Key props**: `value`, `format` (`Intl.NumberFormatOptions`, e.g.
  * `{ style: 'currency', currency: 'EUR' }`), `prefix`, `suffix`,

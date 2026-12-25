@@ -7,7 +7,6 @@ import { Label } from './label.tsx'
 
 const meta = preview.meta({
   title: 'Formulaires/Saisie/InputWithIcon',
-  tags: ['deprecated'],
   component: InputWithIcon,
 })
 

@@ -1,6 +1,6 @@
 import { useCallback, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { AnimatePresence, LayoutGroup, m } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import type { Transition, Variants } from 'motion/react'
 
 import { useGoGoUIMessages } from '../i18n/messages-context.ts'
@@ -11,10 +11,18 @@ import { ChangelogMediaView } from '../internal/changelog-media.tsx'
 import type { Color } from '../internal/colors.ts'
 import { blur, duration, ease, spring } from '../internal/motion.ts'
 import { MotionScope } from '../internal/motion-scope.tsx'
+import { GoGoIcon } from '../internal/gogo-icon.tsx'
 import { RollingCount } from '../internal/rolling-count.tsx'
 import { cn } from '../lib/cn.ts'
 import { ChangelogEntry, changelogKindColors } from './changelog-entry.tsx'
 import type { ChangelogKind } from './changelog-entry.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from './dropdown-menu.tsx'
 
 /** A photo or a code shown under an opened note. */
 type ChangelogMedia =
@@ -57,7 +65,6 @@ type ChangelogFeedLabels = Partial<
     | 'changelogShowing'
     | 'changelogNoUpdates'
     | 'changelogMonths'
-    | 'changelogJumpTo'
     | 'changelogList'
   >
 >
@@ -103,7 +110,7 @@ const rise: Variants = {
   }),
 }
 
-/** The month's words, in the provider's language: « Novembre », « 2026 », « Nov. ». */
+/** The month's words, in the provider's language: « Novembre », « 2026 ». */
 function monthWords(key: string, locale: string) {
   const day = new Date(`${key}-01T00:00:00Z`)
   const parts = new Intl.DateTimeFormat(locale, {
@@ -115,12 +122,7 @@ function monthWords(key: string, locale: string) {
     word.charAt(0).toLocaleUpperCase(locale) + word.slice(1)
   const month = upper(parts.find((part) => part.type === 'month')?.value ?? '')
   const year = parts.find((part) => part.type === 'year')?.value ?? ''
-  const short = upper(
-    new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(
-      day,
-    ),
-  )
-  return { month, year, short, label: `${month} ${year}` }
+  return { month, year, label: `${month} ${year}` }
 }
 
 /**
@@ -134,7 +136,7 @@ function monthWords(key: string, locale: string) {
  *
  * **States**: filtered by kind (the chips tick, the counts roll, « Tout
  * afficher » slides in), notes open or closed, the month bar following the
- * scroll (its name rolls, its pill glides), nothing left by the filter.
+ * scroll (its name rolls) and opening the list of every month, nothing left by the filter.
  * Under 640 px of width each note's day goes above its title.
  *
  * **Compose**: built from `ChangelogEntry` rows, `Badge` and `CopyButton`;
@@ -146,8 +148,8 @@ function monthWords(key: string, locale: string) {
  * `height`, `labels` to change its words.
  *
  * **Accessibility**: chips are toggle buttons (`aria-pressed`) and the
- * shown count is read when the filter changes; the month bar is a `nav`
- * with `aria-current`; the scrolling list is a named region reachable with
+ * shown count is read when the filter changes; the month is a menu button
+ * whose months are radio items; the scrolling list is a named region reachable with
  * Tab; each month is an `h3`. Still with reduced motion.
  *
  * @summary A product's release notes by month, with kind filters.
@@ -407,79 +409,77 @@ function ChangelogFeed({
         </div>
 
         <div className="flex min-h-15 items-center justify-between gap-4 border-y border-line px-7 py-2.5 @max-[640px]:px-5">
-          <div aria-hidden="true" className="flex min-w-0 items-baseline gap-3">
-            <span className="relative inline-flex text-lg font-medium whitespace-nowrap @max-[480px]:text-base">
-              <AnimatePresence
-                mode="popLayout"
-                initial={false}
-                custom={active.direction}
+          {/* One button names the month in sight and opens them all: a row
+              of months would not hold a year of releases. */}
+          {current ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label={`${current.words.label}, ${messages.changelogMonths}`}
+                className="-ms-3 inline-flex h-9 min-w-0 items-center gap-2 rounded-lg px-3 text-lg font-medium whitespace-nowrap outline-none transition-colors duration-(--motion-standard) ease-standard hover:bg-hover focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-solid data-popup-open:bg-hover max-md:h-11 @max-[480px]:text-base"
               >
-                <m.span
-                  key={current?.key ?? 'none'}
-                  className="inline-block"
+                <AnimatePresence
+                  mode="popLayout"
+                  initial={false}
                   custom={active.direction}
-                  variants={rise}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={reduce ? still : spring.morph}
                 >
-                  {current ? (
-                    <>
-                      {current.words.month}
-                      <span className="@max-[480px]:hidden">
-                        {' '}
-                        {current.words.year}
-                      </span>
-                    </>
-                  ) : (
-                    messages.changelogNoUpdates
-                  )}
-                </m.span>
-              </AnimatePresence>
-            </span>
-            {current && (
-              <m.span
-                layout="position"
-                transition={layout}
-                className="inline-flex items-baseline gap-1 text-sm whitespace-nowrap text-fg-subtle tabular-nums @max-[480px]:hidden"
-              >
-                <RollingCount value={current.items.length} />
-                {messages.changelogUpdates(current.items.length)}
-              </m.span>
-            )}
-          </div>
-          <LayoutGroup id={`${uid}-months`}>
-            <nav
-              aria-label={messages.changelogMonths}
-              className="flex shrink-0 gap-0.5 rounded-full bg-tray p-[3px]"
-            >
-              {groups.map((group) => {
-                const selected = group.key === current?.key
-                return (
-                  <button
-                    key={group.key}
-                    type="button"
-                    // Starts with the words on the button (« Nov. »), so
-                    // voice control finds it (WCAG 2.5.3).
-                    aria-label={`${group.words.short}, ${messages.changelogJumpTo(group.words.label)}`}
-                    aria-current={selected ? 'true' : undefined}
-                    onClick={() => jumpTo(group.key)}
-                    className="relative h-7 min-w-10.5 rounded-full px-2.5 text-xs font-medium text-fg-muted transition-colors duration-(--motion-standard) ease-standard outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-solid aria-[current]:text-fg @max-[480px]:min-w-0 @max-[480px]:px-2"
+                  <m.span
+                    key={current.key}
+                    className="inline-block"
+                    custom={active.direction}
+                    variants={rise}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={reduce ? still : spring.morph}
                   >
-                    {selected && (
-                      <m.span
-                        layoutId="month-pill"
-                        className="absolute inset-0 rounded-full bg-surface shadow-xs ring-1 ring-line"
-                        transition={reduce ? still : spring.morph}
-                      />
-                    )}
-                    <span className="relative">{group.words.short}</span>
-                  </button>
-                )
-              })}
-            </nav>
-          </LayoutGroup>
+                    {current.words.label}
+                  </m.span>
+                </AnimatePresence>
+                <GoGoIcon
+                  name="chevronDown"
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-fg-subtle"
+                />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="max-h-80 min-w-64 overflow-y-auto">
+                <DropdownMenuRadioGroup
+                  aria-label={messages.changelogMonths}
+                  value={current.key}
+                  onValueChange={(key) => jumpTo(String(key))}
+                >
+                  {groups.map((group) => (
+                    <DropdownMenuRadioItem
+                      key={group.key}
+                      value={group.key}
+                      closeOnClick
+                    >
+                      <span className="flex-1">{group.words.label}</span>
+                      <span className="text-xs text-fg-muted tabular-nums">
+                        {group.items.length}
+                        <span className="sr-only">
+                          {' '}
+                          {messages.changelogUpdates(group.items.length)}
+                        </span>
+                      </span>
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <span className="text-lg font-medium @max-[480px]:text-base">
+              {messages.changelogNoUpdates}
+            </span>
+          )}
+          {current && (
+            <span
+              aria-hidden="true"
+              className="inline-flex shrink-0 items-baseline gap-1 text-sm whitespace-nowrap text-fg-subtle tabular-nums @max-[480px]:hidden"
+            >
+              <RollingCount value={current.items.length} />
+              {messages.changelogUpdates(current.items.length)}
+            </span>
+          )}
         </div>
 
         <m.div
@@ -531,11 +531,15 @@ function ChangelogFeed({
                   </h3>
                   <ul className="relative">
                     <AnimatePresence mode="popLayout" initial={false}>
-                      {group.items.map((entry) => (
+                      {group.items.map((entry, position) => (
                         <ChangelogEntry
                           key={entry.id}
                           date={entry.date}
                           version={entry.version}
+                          continued={
+                            entry.version !== undefined &&
+                            entry.version === group.items[position - 1]?.version
+                          }
                           kind={entry.kind}
                           color={colorOf(entry.kind)}
                           title={entry.title}

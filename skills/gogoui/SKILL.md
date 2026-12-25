@@ -11,7 +11,7 @@ GoGoUI is a React 19 design system for the web: shadcn/ui conventions on Base UI
 
 ## Set up
 
-1. Install: `bun add @gogoui/ui @phosphor-icons/react` (or npm/pnpm). A few components need a peer of their own, installed only when used: `react-day-picker` (Calendar, DateField, DateRangePicker), `sonner` (Toaster), `@tanstack/react-table` (`@gogoui/ui/data-table`), `@tanstack/react-form` (`@gogoui/ui/tanstack-form`), `react-dropzone` (FileDrop), `react-resizable-panels` (Resizable), `embla-carousel-react` (Carousel, PhotoGallery), `@dnd-kit/core` + `@dnd-kit/sortable` + `@dnd-kit/utilities` (SortablePhotoGrid), `recharts` (Chart), `cmdk` (Command), `@tiptap/*` (RichTextEditor), `react-joyride` (GuidedTour).
+1. Install: `bun add @gogoui/ui @phosphor-icons/react` (or npm/pnpm). A few components need a peer of their own, installed only when used: `react-day-picker` (Calendar, DateField, DateRangePicker), `sonner` (Toaster), `@tanstack/react-table` (`@gogoui/ui/data-table`), `@tanstack/react-form` (`@gogoui/ui/tanstack-form`), `react-dropzone` (FileDrop), `embla-carousel-react` (Carousel, PhotoGallery), `@dnd-kit/core` + `@dnd-kit/sortable` + `@dnd-kit/utilities` (SortablePhotoGrid), `recharts` (Chart), `cmdk` (Command), `@tiptap/*` (RichTextEditor), `react-joyride` (GuidedTour).
 2. In the main CSS, after Tailwind: `@import 'tailwindcss'; @import '@gogoui/ui/styles.css';`. It brings the tokens, their Tailwind theme and the base styles, and tells Tailwind to read GoGoUI's classes.
 3. Wrap the app once in `GoGoUIProvider` from `@gogoui/ui/provider` when it needs another language, its own `messages`, its own `icons` (any library), an `iconWeight`, or `motion="off"`. Without it: French, Phosphor icons, animations on. Only French is built in: another language comes in whole, `messages={en}` with `import { en } from '@gogoui/ui/locales/en'` (`locale="en"` falls back to French).
 
@@ -30,7 +30,7 @@ Done when a `<Button>` from `@gogoui/ui/button` renders with its shadow and the 
 - **Shape and colour are two props**: `variant` is the shape (`default`, `outline`, `ghost`, `subtle`…), `color` the meaning (`neutral`, `primary`, `info`, `success`, `warning`, `danger`). One filled `default` button per view.
 - **Sizes** are `sm`, `default`, `lg`. Every control reaches 44px under a thumb on its own.
 - **Compound parts** for primitives (`Dialog` > `DialogTrigger` + `DialogContent`…), like shadcn/ui. The `…Field` components (`TextField`, `SelectField`, `DateField`…) wrap a control with its label, hint and error.
-- **Fields work controlled** (`value` + `onValueChange`) **or free** (`defaultValue`), with `error`. With TanStack Form, `useAppForm` from `@gogoui/ui/tanstack-form` binds all 22 fields; to load only yours, `bindField` and `formComponents` from `@gogoui/ui/tanstack-form/core`.
+- **Fields work controlled** (`value` + `onValueChange`) **or free** (`defaultValue`), with `error`. With TanStack Form, `useAppForm` from `@gogoui/ui/tanstack-form` binds all 21 fields; to load only yours, `bindField` and `formComponents` from `@gogoui/ui/tanstack-form/core`.
 - **Icons** go in as elements: `iconStart={<PlusIcon />}`, or as children of a menu item. GoGoUI's own icons follow the provider's `icons`.
 - **Colours come from tokens** (`bg-surface`, `text-fg-muted`, `border-line`, `bg-primary`…), so dark mode follows. A raw hex in a class is a colour dark mode cannot change.
 

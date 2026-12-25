@@ -480,7 +480,15 @@ function BarChart({
             className="min-h-5 text-sm text-fg-subtle"
           />
         </div>
-        <div className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_3.25rem] grid-rows-[auto_1.625rem]">
+        <div
+          className={cn(
+            'relative grid min-w-0 grid-rows-[auto_1.625rem]',
+            // The average's words (« Moy. 36 k€ ») are wider than a value.
+            showAverage
+              ? 'grid-cols-[minmax(0,1fr)_4.75rem]'
+              : 'grid-cols-[minmax(0,1fr)_3.25rem]',
+          )}
+        >
           <div
             ref={measurePlot}
             className="relative min-w-0 [grid-area:1/1]"

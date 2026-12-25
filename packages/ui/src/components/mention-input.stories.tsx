@@ -16,7 +16,7 @@ const team = [
 
 const meta = preview.meta({
   title: 'Formulaires/Saisie/MentionInput',
-  tags: ['beta', 'deprecated'],
+  tags: ['beta'],
   component: MentionInput,
   decorators: [(Story) => <div className="w-96 pb-72">{Story()}</div>],
 })

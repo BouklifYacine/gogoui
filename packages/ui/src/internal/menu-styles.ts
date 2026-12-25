@@ -1,5 +1,5 @@
 // A menu's panel and rows, after Arc UI (https://uiarc.dev, MIT), shared by
-// DropdownMenu, ContextMenu and Menubar. 20px panel, rows 14px round at 6px
+// DropdownMenu and ContextMenu. 20px panel, rows 14px round at 6px
 // in, 10px between the icon and the words, words in full colour and icons a
 // step quieter. The highlight is MenuHighlight; the entrance and exit live
 // in styles.css (`menu-content`).

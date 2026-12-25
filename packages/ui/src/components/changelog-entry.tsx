@@ -35,6 +35,11 @@ type ChangelogEntryProps = {
   date: string
   /** The version it shipped in, without the « v ». */
   version?: string
+  /**
+   * The note above is of the same release: the day and the version are not
+   * drawn again, only read.
+   */
+  continued?: boolean
   kind: ChangelogKind
   /** The kind's colour, over its default (new primary, improved neutral, fixed green). */
   color?: Color
@@ -69,8 +74,8 @@ type ChangelogEntryProps = {
  * with no `children` a plain row that does not open. Under 640 px of width
  * the day and version go above the title.
  *
- * **Key props**: `date` (ISO), `version`, `kind` (new, improved, fixed) +
- * `color`, `title`, `summary`, `open` / `defaultOpen` + `onOpenChange`,
+ * **Key props**: `date` (ISO), `version`, `continued` (same release as
+ * the note above), `kind` (new, improved, fixed) + `color`, `title`, `summary`, `open` / `defaultOpen` + `onOpenChange`,
  * `children` (what it opens on), `labels` to change its words.
  *
  * **Accessibility**: the row is a button with `aria-expanded`; the day is a
@@ -81,6 +86,7 @@ type ChangelogEntryProps = {
 function ChangelogEntry({
   date,
   version,
+  continued = false,
   kind,
   color,
   title,
@@ -121,7 +127,13 @@ function ChangelogEntry({
   const content = (
     <>
       {/* Beside the title on a computer, above it on a phone. */}
-      <span className="flex flex-col items-start gap-2 pt-px @max-[640px]:col-start-1 @max-[640px]:row-start-1 @max-[640px]:flex-row @max-[640px]:items-center @max-[640px]:gap-2.5 @max-[640px]:pt-0">
+      <span
+        className={cn(
+          'flex flex-col items-start gap-2 pt-px @max-[640px]:col-start-1 @max-[640px]:row-start-1 @max-[640px]:flex-row @max-[640px]:items-center @max-[640px]:gap-2.5 @max-[640px]:pt-0',
+          // Its column stays at a desk, so the titles keep one left edge.
+          continued && '*:sr-only @max-[640px]:absolute',
+        )}
+      >
         <time
           dateTime={date}
           className="text-sm leading-5 text-fg-muted tabular-nums"
@@ -134,7 +146,14 @@ function ChangelogEntry({
           </span>
         )}
       </span>
-      <span className="grid min-w-0 gap-1.5 @max-[640px]:col-span-2 @max-[640px]:row-start-2">
+      <span
+        className={cn(
+          'grid min-w-0 gap-1.5',
+          continued
+            ? '@max-[640px]:col-start-1 @max-[640px]:row-start-1'
+            : '@max-[640px]:col-span-2 @max-[640px]:row-start-2',
+        )}
+      >
         <Badge
           variant="subtle"
           color={color ?? changelogKindColors[kind]}

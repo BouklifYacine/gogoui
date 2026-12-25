@@ -62,8 +62,7 @@ const thumbInset = {
  * rewrites itself once its period is chosen (« −20 % » → « 2 mois
  * offerts »).
  *
- * **Compose**: `BillingToggle` > `BillingToggleItem`s; the prices below
- * with `BillingPrice`.
+ * **Compose**: `BillingToggle` > `BillingToggleItem`s.
  *
  * **Key props**: `value` + `onValueChange`, `label`, `size` (sm, default,
  * lg), `color` (the badge's tint); on an item `value`, `badge`,
